@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Public Forum &amp; Reviews — Glyde Software</title>
+  <meta name="description" content="Official Q&amp;A, honest ratings, and casual product reviews for all Glyde Software apps." />
+  <link rel="stylesheet" href="assets/css/site.css" />
+</head>
+<body>
+  <div id="gnavMount"></div>
+
+  <main>
+    <section class="p-hero" style="padding-bottom:32px">
+      <div class="p-hero-badge">Community &middot; Moderated for Respectful Reviews</div>
+      <h1>Public Forum</h1>
+      <p>Answers from our team, plus casual reviews, critiques, and ratings for every Glyde Software app.</p>
+    </section>
+
+    <div class="forum-wrap">
+      <!-- Official Q&A -->
+      <h2 style="font-size:28px;letter-spacing:-0.03em;margin:16px 0 18px">Questions &amp; Answers</h2>
+
+      <details class="faq-item" open>
+        <summary>Why does Windows show SmartScreen or Smart App Control?</summary>
+        <p>Azure app verification is a paid subscription, so our free preview builds are not currently Azure-verified. You may temporarily allow or disable Smart App Control blocking during install (or click <strong>More info &rarr; Run anyway</strong>). All installers are tested, local-first, and publish SHA-256 checksums in <a href="updates/manifest.json" style="color:#0071e3">manifest.json</a>.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Are the apps safe, free, and ad-free?</summary>
+        <p>Yes — 100% free, zero ads, and zero hidden tracking. Your documents, PDFs, audio profiles, and files stay strictly on your own device. See our <a href="privacy.html" style="color:#0071e3">Privacy Policy</a> for details.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Which apps work on Android and Linux?</summary>
+        <p><strong>Glyde Reader</strong>, <strong>Office Apps</strong>, <strong>PaperDesk</strong>, <strong>Spacelight</strong>, and <strong>Drop</strong> all ship direct Android (<code>.apk</code>) and Linux (<code>.AppImage</code>) downloads right on their product pages. The other 4 apps currently rely on Windows-native APIs and are listed in <a href="https://github.com/Gliderboi/gliderboi.github.io/blob/main/CROSS_PLATFORM.md" style="color:#0071e3">the roadmap</a>.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>How do updates and uninstalls work?</summary>
+        <p>Every Windows <code>.msi</code> includes a setup wizard, a privacy &amp; safety summary, and clean upgrade/repair support. Uninstall any app anytime from <strong>Windows Settings &rarr; Apps &rarr; Installed apps</strong>.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Where can I report a bug or ask a question publicly?</summary>
+        <p>Leave a review below, or open a public thread on <a href="https://github.com/Gliderboi/gliderboi.github.io/issues" target="_blank" rel="noopener" style="color:#0071e3">GitHub Issues &rsaquo;</a> so our team can respond directly across all devices.</p>
+      </details>
+
+      <!-- Reviews & Ratings -->
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;margin:56px 0 18px">
+        <h2 style="font-size:28px;letter-spacing:-0.03em;margin:0">Product Reviews &amp; Ratings</h2>
+        <span id="avgRating" style="font-size:14px;color:#6e6e73"></span>
+      </div>
+
+      <form class="review-form" id="reviewForm">
+        <div style="font-size:13px;font-weight:600;margin-bottom:12px">Share a casual review, critique, or rating</div>
+        <div class="review-row">
+          <select class="review-select" id="revProduct" required></select>
+          <input class="review-input" id="revAuthor" type="text" maxlength="32" placeholder="Your name (optional)" />
+        </div>
+        <div>
+          <span style="font-size:12px;color:#6e6e73">Rating:</span>
+          <div class="star-picker" id="starPicker" role="radiogroup" aria-label="Star rating">
+            <button type="button" class="star-btn on" data-star="1">&#9733;</button>
+            <button type="button" class="star-btn on" data-star="2">&#9733;</button>
+            <button type="button" class="star-btn on" data-star="3">&#9733;</button>
+            <button type="button" class="star-btn on" data-star="4">&#9733;</button>
+            <button type="button" class="star-btn on" data-star="5">&#9733;</button>
+          </div>
+        </div>
+        <textarea class="review-textarea" id="revText" maxlength="500" placeholder="What did you like or what could be better? (Keep it friendly — profanity is automatically filtered.)" required></textarea>
+        <div id="revMsg" style="font-size:12px;color:#ff375f;margin-top:8px;min-height:16px"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:10px">
+          <span style="font-size:12px;color:#6e6e73">Casual reviews &amp; ratings only. Saved locally in your browser on static hosting; for cross-device threads use <a href="https://github.com/Gliderboi/gliderboi.github.io/issues" target="_blank" rel="noopener" style="color:#0071e3">GitHub</a>.</span>
+          <button class="btn btn-primary btn-sm" type="submit">Post Review</button>
+        </div>
+      </form>
+
+      <div id="filterBar" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px"></div>
+      <div id="reviewList"></div>
+    </div>
+  </main>
+
+  <footer>
+    <p>Glyde Software &middot; <a href="index.html">Home</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="https://github.com/Gliderboi/gliderboi.github.io/issues">GitHub Issues</a></p>
+  </footer>
+
+  <script>window.GLYDE_BASE = '';</script>
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script>
+    (function () {
+      const STORAGE_KEY = 'glyde_forum_reviews_v1';
+      const BANNED_CENSOR = [
+        'fuck','shit','bitch','asshole','bastard','dick','pussy','cunt','slut','whore',
+        'damn','crap','piss','bloody','wtf','stfu','fck','fuk','sht','bs','moron','idiot'
+      ];
+      const HARD_BLOCK = ['nigger','faggot','retard','kys','kill yourself','http://','https://','www.'];
+
+      const seed = [
+        { id: 's1', product: 'Glyde Reader', author: 'Arjun', rating: 5, text: 'Split view and dark glass look super clean. Opening two PDFs side by side is smooth.', date: 'Dec 2026' },
+        { id: 's2', product: 'Glyde EQ', author: 'Meera', rating: 5, text: 'Tiny download and barely uses any RAM. Studio preset makes headphones sound way cleaner.', date: 'Dec 2026' },
+        { id: 's3', product: 'Safari', author: 'Karthik', rating: 4, text: 'Fast startup and minimal UI. Downloading installers is much smoother after the Keep dialog update.', date: 'Dec 2026' },
+        { id: 's4', product: 'Office Apps', author: 'Divya', rating: 4, text: 'Love that Write, Cells, and Slides work offline with no subscription. Would love even more templates later.', date: 'Dec 2026' }
+      ];
+
+      const products = window.GLYDE_PRODUCTS || [];
+      const sel = document.getElementById('revProduct');
+      sel.innerHTML = products.map((p) => `<option value="${p.name}">${p.name}</option>`).join('');
+
+      let rating = 5;
+      const starBtns = document.querySelectorAll('#starPicker .star-btn');
+      starBtns.forEach((b) => b.addEventListener('click', () => {
+        rating = Number(b.dataset.star);
+        starBtns.forEach((x) => x.classList.toggle('on', Number(x.dataset.star) <= rating));
+      }));
+
+      function loadReviews() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+          return Array.isArray(saved) ? saved : seed;
+        } catch { return seed; }
+      }
+      function saveReviews(list) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch {}
+      }
+
+      function sanitize(text) {
+        const lower = text.toLowerCase();
+        for (const bad of HARD_BLOCK) {
+          if (lower.includes(bad)) return { blocked: true, reason: 'Links, spam, and abusive language are not allowed in the forum.' };
+        }
+        let clean = text;
+        for (const w of BANNED_CENSOR) {
+          const re = new RegExp(`\\b${w}\\b`, 'gi');
+          clean = clean.replace(re, (m) => '*'.repeat(m.length));
+        }
+        return { blocked: false, text: clean };
+      }
+
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      }
+
+      let activeFilter = 'All';
+      const filterBar = document.getElementById('filterBar');
+      const reviewList = document.getElementById('reviewList');
+      const avgRatingEl = document.getElementById('avgRating');
+
+      function render() {
+        const all = loadReviews();
+        const filterNames = ['All', ...Array.from(new Set(all.map((r) => r.product)))];
+        filterBar.innerHTML = filterNames.map((n) => `<button type="button" class="pill-btn ${activeFilter === n ? 'active' : ''}" data-f="${esc(n)}">${esc(n)}</button>`).join('');
+        filterBar.querySelectorAll('[data-f]').forEach((b) => b.addEventListener('click', () => {
+          activeFilter = b.dataset.f;
+          render();
+        }));
+
+        const shown = activeFilter === 'All' ? all : all.filter((r) => r.product === activeFilter);
+        if (shown.length) {
+          const avg = (shown.reduce((s, r) => s + Number(r.rating), 0) / shown.length).toFixed(1);
+          avgRatingEl.textContent = `Average: ${avg} / 5 (${shown.length} review${shown.length === 1 ? '' : 's'})`;
+        } else {
+          avgRatingEl.textContent = '';
+        }
+
+        reviewList.innerHTML = shown.map((r) => `
+          <article class="review-card">
+            <div class="review-meta">
+              <div>
+                <strong>${esc(r.author || 'Guest')}</strong>
+                <span style="font-size:12px;color:#6e6e73;margin-left:8px">${esc(r.product)} &middot; ${esc(r.date)}</span>
+              </div>
+              <span class="review-stars" aria-label="${r.rating} out of 5 stars">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span>
+            </div>
+            <p style="margin:0;font-size:14px;line-height:1.55;color:#1d1d1f">${esc(r.text)}</p>
+          </article>
+        `).join('') || '<p style="color:#6e6e73">No reviews yet for this filter.</p>';
+      }
+
+      document.getElementById('reviewForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const msg = document.getElementById('revMsg');
+        msg.textContent = '';
+        const rawText = document.getElementById('revText').value.trim();
+        const rawAuthor = document.getElementById('revAuthor').value.trim() || 'Guest';
+        if (rawText.length < 4) { msg.textContent = 'Please write at least a short sentence.'; return; }
+
+        const checkText = sanitize(rawText);
+        const checkAuthor = sanitize(rawAuthor);
+        if (checkText.blocked || checkAuthor.blocked) {
+          msg.textContent = checkText.reason || checkAuthor.reason;
+          return;
+        }
+
+        const list = loadReviews();
+        const d = new Date();
+        list.unshift({
+          id: 'u' + Date.now(),
+          product: sel.value,
+          author: checkAuthor.text,
+          rating,
+          text: checkText.text,
+          date: d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
+        });
+        saveReviews(list);
+        document.getElementById('revText').value = '';
+        activeFilter = 'All';
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

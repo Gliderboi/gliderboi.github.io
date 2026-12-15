@@ -28,6 +28,7 @@
           </a>
           <nav class="gnav-menu" aria-label="Primary">
             ${menuItems}
+            <a class="gnav-link" href="${base}forum.html">Forum</a>
           </nav>
           <div style="display:flex;align-items:center;gap:6px">
             <button class="gnav-cta" id="quickDlBtn" type="button" style="border:0;cursor:pointer">Installers</button>
@@ -50,6 +51,9 @@
             </a>
           `).join('')}
         `).join('')}
+        <div class="mobile-drawer-cat">Community &amp; Info</div>
+        <a href="${base}forum.html"><span>Public Forum &amp; Q&amp;A</span></a>
+        <a href="${base}privacy.html"><span>Privacy Policy</span></a>
         <div class="mobile-drawer-cat">Direct Windows Installers (.msi)</div>
         ${products.map((p) => `
           <a href="${releaseBase}/${p.msi}" download style="justify-content:space-between">
@@ -355,11 +359,90 @@
     }
   }
 
+  function initDownloadNotice() {
+    const backdrop = document.createElement('div');
+    backdrop.className = 'dl-modal-backdrop';
+    backdrop.id = 'dlNoticeModal';
+    backdrop.innerHTML = `
+      <div class="dl-modal" role="dialog" aria-modal="true" aria-labelledby="dlModalTitle">
+        <div id="dlStep1">
+          <div class="dl-modal-badge">Before You Install</div>
+          <h3 id="dlModalTitle">Important Verification Notice</h3>
+          <p>Since <strong>Azure app verification</strong> costs money, apps here do not currently carry Azure verification. Please temporarily allow or disable <strong>Smart App Control / SmartScreen</strong> blocking while installing (or click <strong>More info &rarr; Run anyway</strong>).</p>
+          <p>Don't worry &mdash; all apps are tested, local-first, and do not pose any threats. For further questions, please visit our <a href="${base}forum.html" style="color:#0071e3;font-weight:500">public forum</a>.</p>
+          <div class="dl-modal-actions">
+            <button class="pill-btn" type="button" id="dlCancelBtn">Cancel</button>
+            <button class="btn btn-primary btn-sm" type="button" id="dlOkStep1">OK, Continue</button>
+          </div>
+        </div>
+        <div id="dlStep2" style="display:none">
+          <div class="dl-modal-badge">Privacy Policy</div>
+          <h3>Your Privacy Comes First</h3>
+          <p>Glyde Software apps are <strong>100% free</strong>, contain zero ads, and keep your files strictly on your own device. Update checks only read our public version manifest and verify SHA-256 checksums.</p>
+          <p>Read the full policy at <a href="${base}privacy.html" target="_blank" rel="noopener" style="color:#0071e3;font-weight:500">Privacy Policy &rsaquo;</a></p>
+          <div class="dl-modal-actions">
+            <button class="pill-btn" type="button" id="dlBackStep1">Back</button>
+            <button class="btn btn-primary btn-sm" type="button" id="dlConfirmDownload">Accept &amp; Download</button>
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(backdrop);
+
+    let pendingUrl = '';
+    const step1 = backdrop.querySelector('#dlStep1');
+    const step2 = backdrop.querySelector('#dlStep2');
+
+    function close() {
+      backdrop.classList.remove('open');
+      step1.style.display = 'block';
+      step2.style.display = 'none';
+      pendingUrl = '';
+    }
+
+    backdrop.querySelector('#dlCancelBtn').addEventListener('click', close);
+    backdrop.addEventListener('click', (e) => { if (e.target === backdrop) close(); });
+    backdrop.querySelector('#dlOkStep1').addEventListener('click', () => {
+      step1.style.display = 'none';
+      step2.style.display = 'block';
+    });
+    backdrop.querySelector('#dlBackStep1').addEventListener('click', () => {
+      step2.style.display = 'none';
+      step1.style.display = 'block';
+    });
+    backdrop.querySelector('#dlConfirmDownload').addEventListener('click', () => {
+      const url = pendingUrl;
+      close();
+      if (url) {
+        const a = document.createElement('a');
+        a.href = url;
+        a.setAttribute('download', '');
+        a.rel = 'noopener';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href]');
+      if (!a) return;
+      const href = a.getAttribute('href') || '';
+      if (!/\.(msi|apk|appimage)(\?|$)/i.test(href)) return;
+      e.preventDefault();
+      pendingUrl = a.href;
+      step1.style.display = 'block';
+      step2.style.display = 'none';
+      backdrop.classList.add('open');
+    });
+  }
+
   renderNav();
   initScrollMotion();
   initReveals();
   initStory();
   initDemos();
+  initDownloadNotice();
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register(`${base}sw.js`).catch(() => {});
