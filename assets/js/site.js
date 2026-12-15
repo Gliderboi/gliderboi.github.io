@@ -417,6 +417,7 @@
         const a = document.createElement('a');
         a.href = url;
         a.setAttribute('download', '');
+        a.dataset.glydeBypass = '1';
         a.rel = 'noopener';
         document.body.appendChild(a);
         a.click();
@@ -426,7 +427,7 @@
 
     document.addEventListener('click', (e) => {
       const a = e.target.closest('a[href]');
-      if (!a) return;
+      if (!a || a.dataset.glydeBypass === '1') return;
       const href = a.getAttribute('href') || '';
       if (!/\.(msi|apk|appimage)(\?|$)/i.test(href)) return;
       e.preventDefault();
