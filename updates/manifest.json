@@ -1,6 +1,6 @@
 {
     "schemaVersion":  1,
-    "generatedAt":  "2026-12-15T16:16:05.3208707Z",
+    "generatedAt":  "2026-12-15T16:24:56.5517317Z",
     "releaseBase":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download",
     "apps":  {
                  "dex-bridge":  {
@@ -71,8 +71,8 @@
                                 "version":  "1.0.0",
                                 "file":  "Safari-Setup.msi",
                                 "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/Safari-Setup.msi",
-                                "sizeBytes":  6254592,
-                                "sha256":  "2923f297dca889d5de5fc33afce2eedce61b95128a12bf0d4c0880294e2bf16a",
+                                "sizeBytes":  6258688,
+                                "sha256":  "3d13450ca4eaa7431d0215fae1ac4936b9d9201b82097d56f7212703d61aab54",
                                 "notes":  ".NET 10 WebView2 browser release."
                             },
                  "windows-playtool":  {
