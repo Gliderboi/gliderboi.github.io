@@ -145,9 +145,33 @@ function Build-Msi {
     $escDesc = Escape-Xml ($Description)
     $escArgs = if ($ShortcutArgs) { " Arguments=`"$(Escape-Xml $ShortcutArgs)`"" } else { '' }
     $escId = Escape-Xml $Id
+    $licenseRtf = Escape-Xml (Join-Path $root 'wix-assets\privacy-and-terms.rtf')
+    $isVbs = $ExeName.ToLower().EndsWith('.vbs')
+    $launchTarget = if ($isVbs) {
+        "FileKey=`"WindowsFolder`" ExeCommand=`"wscript.exe `"`"[#$mainExeFileId]`"`"`""
+    } else {
+        "ExeCommand=`"`""
+    }
+
+    $launchActionXml = if ($isVbs) {
+        @"
+    <CustomAction Id="LaunchApplication"
+                  Directory="INSTALLFOLDER"
+                  ExeCommand="wscript.exe &quot;[#$mainExeFileId]&quot;"
+                  Return="asyncNoWait" />
+"@
+    } else {
+        @"
+    <CustomAction Id="LaunchApplication"
+                  FileRef="$mainExeFileId"
+                  ExeCommand=""
+                  Return="asyncNoWait" />
+"@
+    }
 
     $wxs = @"
-<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
   <Package Name="$escNameAttr"
            Manufacturer="Glyde Software"
            Version="$Version"
@@ -156,8 +180,24 @@ function Build-Msi {
            InstallerVersion="500"
            Compressed="yes">
     <SummaryInformation Description="$escDesc" Manufacturer="Glyde Software" />
-    <MajorUpgrade DowngradeErrorMessage="A newer version of $escNameAttr is already installed." />
+    <MajorUpgrade DowngradeErrorMessage="Looks like you already got a newer version of $escNameAttr!" />
     <MediaTemplate EmbedCab="yes" CompressionLevel="$Compression" />
+
+    <Property Id="ALREADY_INSTALLED">
+      <RegistrySearch Id="FindExistingInstall" Root="HKCU" Key="Software\GlydeSoftware\$escId" Name="installed" Type="raw" />
+    </Property>
+
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Launch $escNameAttr now" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALTEXT" Value="Thank you for using $escNameAttr! 100% free, local-first &amp; safe. Privacy Policy: https://gliderboi.github.io/privacy.html" />
+    <WixVariable Id="WixUILicenseRtf" Value="$licenseRtf" />
+
+    <ui:WixUI Id="WixUI_InstallDir" InstallDirectory="INSTALLFOLDER" />
+    <UI>
+      <Publish Dialog="ExitDialog" Control="Finish" Event="DoAction" Value="LaunchApplication" Condition="WIXUI_EXITDIALOGOPTIONALCHECKBOX = 1 and NOT Installed" />
+    </UI>
+
+$launchActionXml
 
     <StandardDirectory Id="LocalAppDataFolder">
       <Directory Id="ProgramsFolder" Name="Programs">
@@ -201,7 +241,7 @@ $($compLines -join "`r`n")
 "@
 
     Set-Content -Path $wxsFile -Value $wxs -Encoding UTF8
-    wix build $wxsFile -o $destMsi -arch x64
+    wix build $wxsFile -ext WixToolset.UI.wixext/5.0.2 -o $destMsi -arch x64
     if ($LASTEXITCODE -ne 0) {
         Write-Warning "FAILED building $MsiName (exit $LASTEXITCODE)"
     } else {
