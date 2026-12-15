@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glyde Reader — Glyde Software</title>
+  <meta name="description" content="Formerly Glass Reader. A serene, high-craft PDF reader with independent split view, multi-tab strips, and crisp page rendering." />
+  <link rel="stylesheet" href="../assets/css/site.css" />
+</head>
+<body class="">
+  <div id="gnavMount"></div>
+
+  <nav class="lnav">
+    <div class="lnav-inner">
+      <span class="lnav-title">Glyde Reader</span>
+      <div class="lnav-links">
+        <a href="#overview">Overview</a>
+        <a href="#features">Features</a>
+        <a href="#demo">Demo</a>
+        <a href="#specs">Specs</a>
+        <a class="btn btn-primary btn-sm" href="https://github.com/Gliderboi/glyde-repo/releases/latest/download/GlydeReader-Setup.msi" download>Download .msi</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="overview">
+    <section class="p-hero">
+      <div class="p-hero-badge">Formerly Glass Reader &middot; v1.6.0</div>
+      <h1>Glyde Reader</h1>
+      <p>Formerly Glass Reader. A serene, high-craft PDF reader with independent split view, multi-tab strips, and crisp page rendering.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/Gliderboi/glyde-repo/releases/latest/download/GlydeReader-Setup.msi" download>Download for Windows (.msi)</a>
+        <button class="btn btn-outline-dark" type="button" onclick="window.GLYDE_OPEN_DOWNLOADS && window.GLYDE_OPEN_DOWNLOADS()">All Installers</button>
+      </div>
+      <div class="p-hero-img" data-scrub="hero">
+        <img src="../assets/images/docs-glass.jpg" alt="Glyde Reader" />
+      </div>
+    </section>
+
+    <section class="p-section reveal" id="features">
+      <h2>Built for how you work.</h2>
+      <p class="sub">PDFs in liquid glass.</p>
+      <div class="feat-grid">
+        
+          <article class="feat-card">
+            <h3>Independent split view</h3>
+            <p>Read two documents side-by-side, each with its own tabs, zoom, and reading tools.</p>
+          </article>
+        
+          <article class="feat-card">
+            <h3>Liquid glass interface</h3>
+            <p>Subtle translucency and dark-glass reading modes that keep focus on every page.</p>
+          </article>
+        
+          <article class="feat-card">
+            <h3>Built for speed</h3>
+            <p>Drag, drop, reorder tabs across windows, and annotate smoothly without bloat.</p>
+          </article>
+        
+      </div>
+    </section>
+
+    <section class="p-section reveal" id="demo">
+      <h2>Interactive preview.</h2>
+      <p class="sub">Try a live mockup of Glyde Reader right in your browser before installing.</p>
+      <div class="demo-shell">
+        <div class="window-dots"><i></i><i></i><i></i></div>
+        
+    <div class="reader-frame" id="readerFrame">
+      <div class="reader-page"><strong>Glyde Handbook &mdash; Ch. 1</strong><div style="margin-top:14px"><div class="rline" style="width:94%"></div><div class="rline" style="width:82%"></div><div class="rline" style="width:88%"></div><div class="rline" style="width:70%"></div></div></div>
+      <div class="reader-page" id="readerSecond" style="display:none"><strong>Reference Notes &mdash; Split View</strong><div style="margin-top:14px"><div class="rline" style="width:86%"></div><div class="rline" style="width:92%"></div><div class="rline" style="width:68%"></div></div></div>
+    </div>
+    <div class="demo-controls">
+      <button class="pill-btn" id="readerSplitBtn">Toggle Split View</button>
+      <button class="pill-btn" id="readerThemeBtn">Toggle Dark Glass</button>
+    </div>
+      </div>
+    </section>
+
+    <section class="p-section reveal" id="specs">
+      <h2>Technical specifications.</h2>
+      <p class="sub">Standalone per-user Windows Installer with Desktop &amp; Start Menu shortcuts.</p>
+      <div class="specs-table">
+        <div class="spec-row"><span>Platform</span><span>Windows 10 / 11 (x64)</span></div><div class="spec-row"><span>Installer</span><span>Standalone MSI (per-user)</span></div><div class="spec-row"><span>Version</span><span>1.6.0</span></div><div class="spec-row"><span>Download Size</span><span>153.49 MB</span></div>
+        <div class="spec-row"><span>Setup File</span><span><code>GlydeReader-Setup.msi</code></span></div>
+      </div>
+      <div style="text-align:center;margin-top:44px">
+        <a class="btn btn-primary" href="https://github.com/Gliderboi/glyde-repo/releases/latest/download/GlydeReader-Setup.msi" download>Download Glyde Reader (153.49 MB)</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Glyde Software &middot; <a href="../index.html">Home</a> &middot; <a href="#" onclick="window.GLYDE_OPEN_DOWNLOADS && window.GLYDE_OPEN_DOWNLOADS(); return false;">Downloads</a></p>
+  </footer>
+
+  <script>window.GLYDE_BASE = '../';</script>
+  <script src="../assets/js/products.js"></script>
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>

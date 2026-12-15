@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Office Apps — Glyde Software</title>
+  <meta name="description" content="Three lightweight, offline-first editors for .docx, .xlsx, .csv, and .pptx documents with instant startup and clean shortcuts." />
+  <link rel="stylesheet" href="../assets/css/site.css" />
+</head>
+<body class="">
+  <div id="gnavMount"></div>
+
+  <nav class="lnav">
+    <div class="lnav-inner">
+      <span class="lnav-title">Office Apps</span>
+      <div class="lnav-links">
+        <a href="#overview">Overview</a>
+        <a href="#features">Features</a>
+        <a href="#demo">Demo</a>
+        <a href="#specs">Specs</a>
+        <a class="btn btn-primary btn-sm" href="https://github.com/Gliderboi/glyde-repo/releases/latest/download/OfficeApps-Setup.msi" download>Download .msi</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="overview">
+    <section class="p-hero">
+      <div class="p-hero-badge">3-App Suite &middot; v1.0.0</div>
+      <h1>Office Apps</h1>
+      <p>Three lightweight, offline-first editors for .docx, .xlsx, .csv, and .pptx documents with instant startup and clean shortcuts.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/Gliderboi/glyde-repo/releases/latest/download/OfficeApps-Setup.msi" download>Download for Windows (.msi)</a>
+        <button class="btn btn-outline-dark" type="button" onclick="window.GLYDE_OPEN_DOWNLOADS && window.GLYDE_OPEN_DOWNLOADS()">All Installers</button>
+      </div>
+      <div class="p-hero-img" data-scrub="hero">
+        <img src="../assets/images/office-suite.jpg" alt="Office Apps" />
+      </div>
+    </section>
+
+    <section class="p-section reveal" id="features">
+      <h2>Built for how you work.</h2>
+      <p class="sub">Write, Cells, and Slides. Simply native.</p>
+      <div class="feat-grid">
+        
+          <article class="feat-card">
+            <h3>Write</h3>
+            <p>Focused word processor opening and saving .docx directly back with Ctrl + S.</p>
+          </article>
+        
+          <article class="feat-card">
+            <h3>Cells</h3>
+            <p>Fast spreadsheet engine built for clean tables, formulas, and .xlsx / .csv files.</p>
+          </article>
+        
+          <article class="feat-card">
+            <h3>Slides</h3>
+            <p>Crisp presentation authoring in a native WebView2 window with zero subscription lag.</p>
+          </article>
+        
+      </div>
+    </section>
+
+    <section class="p-section reveal" id="demo">
+      <h2>Interactive preview.</h2>
+      <p class="sub">Try a live mockup of Office Apps right in your browser before installing.</p>
+      <div class="demo-shell">
+        <div class="window-dots"><i></i><i></i><i></i></div>
+        
+    <div id="officeBox" style="border-radius:16px;padding:24px;background:#fff;border:1px solid rgba(0,0,0,0.08);min-height:140px">
+      <strong style="font-size:18px">Write &mdash; Quarterly Brief.docx</strong>
+      <p style="margin:8px 0 0;color:#6e6e73">Focused word processor with direct Ctrl + S local saving and crisp typography.</p>
+    </div>
+    <div class="demo-controls">
+      <button class="pill-btn active" data-swap-target="officeBox" data-swap-html="<strong style='font-size:18px'>Write &mdash; Quarterly Brief.docx</strong><p style='margin:8px 0 0;color:#6e6e73'>Focused word processor with direct Ctrl + S local saving and crisp typography.</p>">Write</button>
+      <button class="pill-btn" data-swap-target="officeBox" data-swap-html="<strong style='font-size:18px'>Cells &mdash; Budget.xlsx</strong><p style='margin:8px 0 0;color:#6e6e73'>Fast spreadsheet tables with formulas and instant .xlsx / .csv export.</p>">Cells</button>
+      <button class="pill-btn" data-swap-target="officeBox" data-swap-html="<strong style='font-size:18px'>Slides &mdash; Keynote.pptx</strong><p style='margin:8px 0 0;color:#6e6e73'>Clean presentation editor designed for clarity and zero cloud lag.</p>">Slides</button>
+    </div>
+      </div>
+    </section>
+
+    <section class="p-section reveal" id="specs">
+      <h2>Technical specifications.</h2>
+      <p class="sub">Standalone per-user Windows Installer with Desktop &amp; Start Menu shortcuts.</p>
+      <div class="specs-table">
+        <div class="spec-row"><span>Platform</span><span>Windows 10 / 11 (x64)</span></div><div class="spec-row"><span>Installer</span><span>Standalone MSI (per-user)</span></div><div class="spec-row"><span>Version</span><span>1.0.0</span></div><div class="spec-row"><span>Download Size</span><span>1.32 MB</span></div>
+        <div class="spec-row"><span>Setup File</span><span><code>OfficeApps-Setup.msi</code></span></div>
+      </div>
+      <div style="text-align:center;margin-top:44px">
+        <a class="btn btn-primary" href="https://github.com/Gliderboi/glyde-repo/releases/latest/download/OfficeApps-Setup.msi" download>Download Office Apps (1.32 MB)</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Glyde Software &middot; <a href="../index.html">Home</a> &middot; <a href="#" onclick="window.GLYDE_OPEN_DOWNLOADS && window.GLYDE_OPEN_DOWNLOADS(); return false;">Downloads</a></p>
+  </footer>
+
+  <script>window.GLYDE_BASE = '../';</script>
+  <script src="../assets/js/products.js"></script>
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>

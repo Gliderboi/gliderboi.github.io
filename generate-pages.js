@@ -1,0 +1,203 @@
+const fs = require('fs');
+const path = require('path');
+
+const root = __dirname;
+const outDir = path.join(root, 'products');
+fs.mkdirSync(outDir, { recursive: true });
+
+global.window = {};
+eval(fs.readFileSync(path.join(root, 'assets/js/products.js'), 'utf8'));
+const products = global.window.GLYDE_PRODUCTS;
+
+const demos = {
+  'dex-bridge': `
+    <div id="dexDemoBox" style="border-radius:16px;padding:24px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);min-height:140px">
+      <strong style="font-size:18px">Desktop Mode</strong>
+      <p style="margin:8px 0 0;opacity:0.78">Full multi-window Android workspace running directly on your Windows 11 monitor.</p>
+    </div>
+    <div class="demo-controls">
+      <button class="pill-btn active" data-swap-target="dexDemoBox" data-swap-html="<strong style='font-size:18px'>Desktop Mode</strong><p style='margin:8px 0 0;opacity:0.78'>Full multi-window Android workspace running directly on your Windows 11 monitor.</p>">Desktop</button>
+      <button class="pill-btn" data-swap-target="dexDemoBox" data-swap-html="<strong style='font-size:18px'>Mirror Mode</strong><p style='margin:8px 0 0;opacity:0.78'>Low-latency screen streaming with full keyboard and mouse control.</p>">Mirror</button>
+      <button class="pill-btn" data-swap-target="dexDemoBox" data-swap-html="<strong style='font-size:18px'>File Bridge</strong><p style='margin:8px 0 0;opacity:0.78'>Drag photos, videos, and PDFs directly between Explorer and phone storage.</p>">File Bridge</button>
+    </div>`,
+  'glyde-reader': `
+    <div class="reader-frame" id="readerFrame">
+      <div class="reader-page"><strong>Glyde Handbook &mdash; Ch. 1</strong><div style="margin-top:14px"><div class="rline" style="width:94%"></div><div class="rline" style="width:82%"></div><div class="rline" style="width:88%"></div><div class="rline" style="width:70%"></div></div></div>
+      <div class="reader-page" id="readerSecond" style="display:none"><strong>Reference Notes &mdash; Split View</strong><div style="margin-top:14px"><div class="rline" style="width:86%"></div><div class="rline" style="width:92%"></div><div class="rline" style="width:68%"></div></div></div>
+    </div>
+    <div class="demo-controls">
+      <button class="pill-btn" id="readerSplitBtn">Toggle Split View</button>
+      <button class="pill-btn" id="readerThemeBtn">Toggle Dark Glass</button>
+    </div>`,
+  'glyde-eq': `
+    <div class="eq-bars" id="eqBars"></div>
+    <div class="demo-controls">
+      <button class="pill-btn active" data-eq="studio">Studio</button>
+      <button class="pill-btn" data-eq="flat">Flat</button>
+      <button class="pill-btn" data-eq="bass">Deep Bass</button>
+      <button class="pill-btn" data-eq="vocal">Vocal Clarity</button>
+    </div>`,
+  'office-apps': `
+    <div id="officeBox" style="border-radius:16px;padding:24px;background:#fff;border:1px solid rgba(0,0,0,0.08);min-height:140px">
+      <strong style="font-size:18px">Write &mdash; Quarterly Brief.docx</strong>
+      <p style="margin:8px 0 0;color:#6e6e73">Focused word processor with direct Ctrl + S local saving and crisp typography.</p>
+    </div>
+    <div class="demo-controls">
+      <button class="pill-btn active" data-swap-target="officeBox" data-swap-html="<strong style='font-size:18px'>Write &mdash; Quarterly Brief.docx</strong><p style='margin:8px 0 0;color:#6e6e73'>Focused word processor with direct Ctrl + S local saving and crisp typography.</p>">Write</button>
+      <button class="pill-btn" data-swap-target="officeBox" data-swap-html="<strong style='font-size:18px'>Cells &mdash; Budget.xlsx</strong><p style='margin:8px 0 0;color:#6e6e73'>Fast spreadsheet tables with formulas and instant .xlsx / .csv export.</p>">Cells</button>
+      <button class="pill-btn" data-swap-target="officeBox" data-swap-html="<strong style='font-size:18px'>Slides &mdash; Keynote.pptx</strong><p style='margin:8px 0 0;color:#6e6e73'>Clean presentation editor designed for clarity and zero cloud lag.</p>">Slides</button>
+    </div>`,
+  'paperdesk': `
+    <div id="paperBox" style="border-radius:16px;padding:24px;background:#fff;border:1px solid rgba(0,0,0,0.08);min-height:140px">
+      <strong style="font-size:18px">Single-Side Queue</strong>
+      <p style="margin:8px 0 0;color:#6e6e73">Drop any PDF onto the desk and print clean A4 or Letter pages instantly.</p>
+    </div>
+    <div class="demo-controls">
+      <button class="pill-btn active" data-swap-target="paperBox" data-swap-html="<strong style='font-size:18px'>Single-Side Queue</strong><p style='margin:8px 0 0;color:#6e6e73'>Drop any PDF onto the desk and print clean A4 or Letter pages instantly.</p>">Single Side</button>
+      <button class="pill-btn" data-swap-target="paperBox" data-swap-html="<strong style='font-size:18px'>Guided Manual Duplex</strong><p style='margin:8px 0 0;color:#6e6e73'>Clear step-by-step flip prompts so front and back line up perfectly every time.</p>">Manual Duplex</button>
+      <button class="pill-btn" data-swap-target="paperBox" data-swap-html="<strong style='font-size:18px'>Automatic Booklet Mode</strong><p style='margin:8px 0 0;color:#6e6e73'>Imposes pages in true fold order — print, fold in half, and staple.</p>">Booklet Mode</button>
+    </div>`,
+  'rockerz': `
+    <div id="rzBox" style="border-radius:16px;padding:28px;text-align:center;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12)">
+      <div style="font-size:44px;font-weight:700;letter-spacing:-0.04em">78%</div>
+      <div style="opacity:0.75;margin-top:4px">Balanced Profile &middot; Connected</div>
+    </div>
+    <div class="demo-controls" style="justify-content:center">
+      <button class="pill-btn active" data-swap-target="rzBox" data-swap-html="<div style='font-size:44px;font-weight:700;letter-spacing:-0.04em'>78%</div><div style='opacity:0.75;margin-top:4px'>Balanced Profile &middot; Connected</div>">Balanced</button>
+      <button class="pill-btn" data-swap-target="rzBox" data-swap-html="<div style='font-size:44px;font-weight:700;letter-spacing:-0.04em'>78%</div><div style='opacity:0.75;margin-top:4px;color:#ff375f'>Signature Bass &middot; Connected</div>">Signature Bass</button>
+      <button class="pill-btn" data-swap-target="rzBox" data-swap-html="<div style='font-size:44px;font-weight:700;letter-spacing:-0.04em'>78%</div><div style='opacity:0.75;margin-top:4px;color:#5ac8fa'>Low Latency Gaming &middot; 40 ms</div>">Gaming</button>
+    </div>`,
+  'spacelight': `
+    <div class="spatial-arena" id="spatialArena">
+      <div class="spatial-ring" style="width:96px;height:96px"></div>
+      <div class="spatial-ring" style="width:186px;height:186px"></div>
+      <div class="spatial-listener"></div>
+      <div class="spatial-source" id="spatialSource"></div>
+    </div>
+    <p style="margin:14px 0 0;font-size:13px;opacity:0.65;text-align:center">Move your pointer across the soundstage to steer the audio source around the listener.</p>`,
+  'safari': `
+    <div style="border-radius:14px;padding:12px 16px;background:#fff;border:1px solid rgba(0,0,0,0.08);text-align:center;font-weight:500" id="safariBox">apple.com</div>
+    <div class="demo-controls" style="justify-content:center">
+      <button class="pill-btn active" data-swap-target="safariBox" data-swap-html="apple.com">Apple</button>
+      <button class="pill-btn" data-swap-target="safariBox" data-swap-html="github.com">GitHub</button>
+      <button class="pill-btn" data-swap-target="safariBox" data-swap-html="glyde.local">Glyde</button>
+    </div>`,
+  'windows-playtool': `
+    <div style="position:relative;height:190px;border-radius:18px;background:linear-gradient(135deg,#0071e3,#5e5ce6 52%,#30d158);display:grid;place-items:center;font-size:26px;font-weight:700;overflow:hidden">
+      <span>Unfold Blur</span>
+      <div id="blurVeil" style="position:absolute;inset:0"></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;margin-top:16px;font-size:13px;opacity:0.75">
+      <span>Closed</span><input type="range" id="lidSlider" min="0" max="100" value="85" style="flex:1;accent-color:#30d158" /><span>Open</span>
+    </div>`,
+  'glyde-ai': `
+    <div id="aiBox" style="border-radius:16px;padding:22px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);min-height:110px">
+      <div style="font-size:13px;color:#64d2ff;margin-bottom:6px">Prompt: Set my volume to 40%.</div>
+      <div>Done &mdash; system volume is now set to 40%.</div>
+    </div>
+    <div class="demo-controls">
+      <button class="pill-btn active" data-swap-target="aiBox" data-swap-html="<div style='font-size:13px;color:#64d2ff;margin-bottom:6px'>Prompt: Set my volume to 40%.</div><div>Done &mdash; system volume is now set to 40%.</div>">Volume</button>
+      <button class="pill-btn" data-swap-target="aiBox" data-swap-html="<div style='font-size:13px;color:#64d2ff;margin-bottom:6px'>Prompt: How much space is left on D:?</div><div>Drive D: has 139.4 GB free of 146.5 GB.</div>">Check Drive</button>
+      <button class="pill-btn" data-swap-target="aiBox" data-swap-html="<div style='font-size:13px;color:#64d2ff;margin-bottom:6px'>Prompt: Why is RAM usage high?</div><div>Browser tabs and Electron apps account for 58% of active memory.</div>">Inspect RAM</button>
+    </div>`,
+  'drop': `
+    <div id="dropZone" style="height:180px;border-radius:18px;border:1.5px dashed rgba(0,113,227,0.4);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;background:rgba(0,113,227,0.04)">
+      <strong id="dropText">Click to simulate local Wi-Fi transfer</strong>
+      <span style="font-size:13px;opacity:0.68">Direct LAN &middot; Zero cloud &middot; QR paired</span>
+    </div>`,
+  'search': `
+    <div class="spotlight-box">
+      <input class="spotlight-input" id="searchInput" type="text" placeholder="Search apps or try 24 * 12..." />
+      <div class="spotlight-results" id="searchResults"></div>
+    </div>`
+};
+
+for (const p of products) {
+  const isDark = p.theme === 'dark';
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${p.name} — Glyde Software</title>
+  <meta name="description" content="${p.description}" />
+  <link rel="stylesheet" href="../assets/css/site.css" />
+</head>
+<body class="${isDark ? 'theme-dark' : ''}">
+  <div id="gnavMount"></div>
+
+  <nav class="lnav">
+    <div class="lnav-inner">
+      <span class="lnav-title">${p.name}</span>
+      <div class="lnav-links">
+        <a href="#overview">Overview</a>
+        <a href="#features">Features</a>
+        <a href="#demo">Demo</a>
+        <a href="#specs">Specs</a>
+        <a class="btn btn-primary btn-sm" href="https://github.com/Gliderboi/glyde-repo/releases/latest/download/${p.msi}" download>Download .msi</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="overview">
+    <section class="p-hero">
+      <div class="p-hero-badge">${p.badge} &middot; v${p.version}</div>
+      <h1>${p.name}</h1>
+      <p>${p.description}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/Gliderboi/glyde-repo/releases/latest/download/${p.msi}" download>Download for Windows (.msi)</a>
+        <button class="btn ${isDark ? 'btn-outline-light' : 'btn-outline-dark'}" type="button" onclick="window.GLYDE_OPEN_DOWNLOADS && window.GLYDE_OPEN_DOWNLOADS()">All Installers</button>
+      </div>
+      <div class="p-hero-img" data-scrub="hero">
+        <img src="../${p.image}" alt="${p.name}" />
+      </div>
+    </section>
+
+    <section class="p-section reveal" id="features">
+      <h2>Built for how you work.</h2>
+      <p class="sub">${p.tagline}</p>
+      <div class="feat-grid">
+        ${p.features.map(([t, d]) => `
+          <article class="feat-card">
+            <h3>${t}</h3>
+            <p>${d}</p>
+          </article>
+        `).join('')}
+      </div>
+    </section>
+
+    <section class="p-section reveal" id="demo">
+      <h2>Interactive preview.</h2>
+      <p class="sub">Try a live mockup of ${p.name} right in your browser before installing.</p>
+      <div class="demo-shell">
+        <div class="window-dots"><i></i><i></i><i></i></div>
+        ${demos[p.id]}
+      </div>
+    </section>
+
+    <section class="p-section reveal" id="specs">
+      <h2>Technical specifications.</h2>
+      <p class="sub">Standalone per-user Windows Installer with Desktop &amp; Start Menu shortcuts.</p>
+      <div class="specs-table">
+        ${p.specs.map(([k, v]) => `<div class="spec-row"><span>${k}</span><span>${v}</span></div>`).join('')}
+        <div class="spec-row"><span>Setup File</span><span><code>${p.msi}</code></span></div>
+      </div>
+      <div style="text-align:center;margin-top:44px">
+        <a class="btn btn-primary" href="https://github.com/Gliderboi/glyde-repo/releases/latest/download/${p.msi}" download>Download ${p.name} (${p.size})</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Glyde Software &middot; <a href="../index.html">Home</a> &middot; <a href="#" onclick="window.GLYDE_OPEN_DOWNLOADS && window.GLYDE_OPEN_DOWNLOADS(); return false;">Downloads</a></p>
+  </footer>
+
+  <script>window.GLYDE_BASE = '../';</script>
+  <script src="../assets/js/products.js"></script>
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>
+`;
+  fs.writeFileSync(path.join(outDir, `${p.id}.html`), html, 'utf8');
+}
+console.log(`Generated ${products.length} dedicated product pages in ${outDir}`);

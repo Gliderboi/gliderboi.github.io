@@ -1,0 +1,6 @@
+# Large MSI installers belong on GitHub Releases, not inside the web git repo
+installers/
+staging/
+wix-src/
+*.msi
+*.log

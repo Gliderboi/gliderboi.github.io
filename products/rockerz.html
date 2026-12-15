@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rockerz — Glyde Software</title>
+  <meta name="description" content="An ultra-light 0.63 MB desktop companion for battery glance, sound profiles, and low-latency listening modes." />
+  <link rel="stylesheet" href="../assets/css/site.css" />
+</head>
+<body class="theme-dark">
+  <div id="gnavMount"></div>
+
+  <nav class="lnav">
+    <div class="lnav-inner">
+      <span class="lnav-title">Rockerz</span>
+      <div class="lnav-links">
+        <a href="#overview">Overview</a>
+        <a href="#features">Features</a>
+        <a href="#demo">Demo</a>
+        <a href="#specs">Specs</a>
+        <a class="btn btn-primary btn-sm" href="https://github.com/Gliderboi/glyde-repo/releases/latest/download/Rockerz-Setup.msi" download>Download .msi</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="overview">
+    <section class="p-hero">
+      <div class="p-hero-badge">Audio Companion &middot; v1.0.0</div>
+      <h1>Rockerz</h1>
+      <p>An ultra-light 0.63 MB desktop companion for battery glance, sound profiles, and low-latency listening modes.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/Gliderboi/glyde-repo/releases/latest/download/Rockerz-Setup.msi" download>Download for Windows (.msi)</a>
+        <button class="btn btn-outline-light" type="button" onclick="window.GLYDE_OPEN_DOWNLOADS && window.GLYDE_OPEN_DOWNLOADS()">All Installers</button>
+      </div>
+      <div class="p-hero-img" data-scrub="hero">
+        <img src="../assets/images/rockerz-headphones.jpg" alt="Rockerz" />
+      </div>
+    </section>
+
+    <section class="p-section reveal" id="features">
+      <h2>Built for how you work.</h2>
+      <p class="sub">Your audio gear, effortlessly controlled.</p>
+      <div class="feat-grid">
+        
+          <article class="feat-card">
+            <h3>Instant battery readout</h3>
+            <p>Check charge levels at a glance right from a calm, minimal interface.</p>
+          </article>
+        
+          <article class="feat-card">
+            <h3>One-tap sound profiles</h3>
+            <p>Swap between Balanced, Signature Bass, and Low-Latency Gaming effortlessly.</p>
+          </article>
+        
+          <article class="feat-card">
+            <h3>Zero bloat</h3>
+            <p>Native executable under a megabyte — opens instantly with no background clutter.</p>
+          </article>
+        
+      </div>
+    </section>
+
+    <section class="p-section reveal" id="demo">
+      <h2>Interactive preview.</h2>
+      <p class="sub">Try a live mockup of Rockerz right in your browser before installing.</p>
+      <div class="demo-shell">
+        <div class="window-dots"><i></i><i></i><i></i></div>
+        
+    <div id="rzBox" style="border-radius:16px;padding:28px;text-align:center;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12)">
+      <div style="font-size:44px;font-weight:700;letter-spacing:-0.04em">78%</div>
+      <div style="opacity:0.75;margin-top:4px">Balanced Profile &middot; Connected</div>
+    </div>
+    <div class="demo-controls" style="justify-content:center">
+      <button class="pill-btn active" data-swap-target="rzBox" data-swap-html="<div style='font-size:44px;font-weight:700;letter-spacing:-0.04em'>78%</div><div style='opacity:0.75;margin-top:4px'>Balanced Profile &middot; Connected</div>">Balanced</button>
+      <button class="pill-btn" data-swap-target="rzBox" data-swap-html="<div style='font-size:44px;font-weight:700;letter-spacing:-0.04em'>78%</div><div style='opacity:0.75;margin-top:4px;color:#ff375f'>Signature Bass &middot; Connected</div>">Signature Bass</button>
+      <button class="pill-btn" data-swap-target="rzBox" data-swap-html="<div style='font-size:44px;font-weight:700;letter-spacing:-0.04em'>78%</div><div style='opacity:0.75;margin-top:4px;color:#5ac8fa'>Low Latency Gaming &middot; 40 ms</div>">Gaming</button>
+    </div>
+      </div>
+    </section>
+
+    <section class="p-section reveal" id="specs">
+      <h2>Technical specifications.</h2>
+      <p class="sub">Standalone per-user Windows Installer with Desktop &amp; Start Menu shortcuts.</p>
+      <div class="specs-table">
+        <div class="spec-row"><span>Platform</span><span>Windows 10 / 11 (x64)</span></div><div class="spec-row"><span>Installer</span><span>Standalone MSI (per-user)</span></div><div class="spec-row"><span>Version</span><span>1.0.0</span></div><div class="spec-row"><span>Download Size</span><span>0.63 MB</span></div>
+        <div class="spec-row"><span>Setup File</span><span><code>Rockerz-Setup.msi</code></span></div>
+      </div>
+      <div style="text-align:center;margin-top:44px">
+        <a class="btn btn-primary" href="https://github.com/Gliderboi/glyde-repo/releases/latest/download/Rockerz-Setup.msi" download>Download Rockerz (0.63 MB)</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Glyde Software &middot; <a href="../index.html">Home</a> &middot; <a href="#" onclick="window.GLYDE_OPEN_DOWNLOADS && window.GLYDE_OPEN_DOWNLOADS(); return false;">Downloads</a></p>
+  </footer>
+
+  <script>window.GLYDE_BASE = '../';</script>
+  <script src="../assets/js/products.js"></script>
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>

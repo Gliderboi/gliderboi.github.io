@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glyde Software — Refined apps for Windows</title>
+  <meta name="description" content="Explore 12 minimalist, native Windows apps with dedicated product pages, interactive demos, and standalone MSI installers." />
+  <link rel="stylesheet" href="assets/css/site.css" />
+</head>
+<body>
+  <div id="gnavMount"></div>
+
+  <main>
+    <!-- Full-Bleed Keynote Hero -->
+    <section class="hero-cine">
+      <div class="hero-cine-copy">
+        <div class="hero-cine-eyebrow">12 Native Windows Apps</div>
+        <h1>Software, reimagined.</h1>
+        <p>Quietly powerful tools for productivity, audio, continuity, and AI — crafted with glass-clear minimalism and standalone MSI installers.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" type="button" onclick="window.GLYDE_OPEN_DOWNLOADS && window.GLYDE_OPEN_DOWNLOADS()">Download Suite</button>
+          <a class="btn btn-outline-light" href="products/glyde-ai.html">Explore Glyde AI</a>
+        </div>
+      </div>
+      <div class="hero-media" data-scrub="hero">
+        <img src="assets/images/hero-suite.jpg" alt="Glyde Software translucent glass suite" />
+      </div>
+    </section>
+
+    <!-- Flagship Banner 1: Glyde AI -->
+    <section class="feature-banner dark">
+      <h2>Glyde AI</h2>
+      <p>Your Windows PC, by conversation. Press Alt + Space.</p>
+      <div class="banner-links">
+        <a class="link-arrow" href="products/glyde-ai.html">Learn more &rsaquo;</a>
+        <a class="link-arrow" href="https://github.com/Gliderboi/glyde-repo/releases/latest/download/GlydeAI-Setup.msi" download>Download .msi &rsaquo;</a>
+      </div>
+      <div class="banner-img" data-scrub="lift">
+        <img src="assets/images/glyde-ai.jpg" alt="Glyde AI iridescent orb" />
+      </div>
+    </section>
+
+    <!-- Flagship Banner 2: Glyde Reader -->
+    <section class="feature-banner light">
+      <h2>Glyde Reader</h2>
+      <p>Formerly Glass Reader. PDFs reimagined in liquid glass with split view.</p>
+      <div class="banner-links">
+        <a class="link-arrow" style="color:#0071e3" href="products/glyde-reader.html">Learn more &rsaquo;</a>
+        <a class="link-arrow" style="color:#0071e3" href="https://github.com/Gliderboi/glyde-repo/releases/latest/download/GlydeReader-Setup.msi" download>Download .msi &rsaquo;</a>
+      </div>
+      <div class="banner-img" data-scrub="lift">
+        <img src="assets/images/docs-glass.jpg" alt="Glyde Reader liquid glass sheets" />
+      </div>
+    </section>
+
+    <!-- Apple-style 2-Column Bento Showcase Grid (All remaining products) -->
+    <section class="bento-grid" id="suiteGrid"></section>
+
+    <!-- Sticky Scroll Storytelling Section -->
+    <section class="story-section">
+      <div class="story-inner">
+        <div class="story-steps">
+          <div class="story-step active" data-step="0">
+            <h3>Native speed. Zero clutter.</h3>
+            <p>Every app launches fast, respects your battery, and lives quietly in Windows without bloatware or background popups.</p>
+          </div>
+          <div class="story-step" data-step="1">
+            <h3>Sound shaped in 32-bit float.</h3>
+            <p>Glyde EQ, Rockerz, and Spacelight unify headphone controls, system-wide equalization, and spatial theater acoustics.</p>
+          </div>
+          <div class="story-step" data-step="2">
+            <h3>Documents built for clarity.</h3>
+            <p>From liquid-glass PDFs in Glyde Reader to offline-first Write, Cells, Slides, and PaperDesk booklet printing.</p>
+          </div>
+          <div class="story-step" data-step="3">
+            <h3>One click. Clean .msi setup.</h3>
+            <p>Every product ships as its own standalone per-user Windows Installer with Desktop shortcuts and clean uninstall.</p>
+          </div>
+        </div>
+        <div class="story-visual">
+          <img class="active" data-step="0" src="assets/images/playtool-search.jpg" alt="Native speed utility render" />
+          <img data-step="1" src="assets/images/audio-spatial.jpg" alt="Spatial audio waves render" />
+          <img data-step="2" src="assets/images/paperdesk-print.jpg" alt="PaperDesk folded sheets render" />
+          <img data-step="3" src="assets/images/dex-drop.jpg" alt="Continuity and installers render" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Glyde Software &middot; 12 standalone Windows Installer (.msi) packages &middot; Windows 10 &amp; 11 (x64)</p>
+  </footer>
+
+  <script>window.GLYDE_BASE = '';</script>
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script>
+    // Populate 2-column Apple bento grid cleanly with the other 10 products
+    const featuredIds = new Set(['glyde-ai', 'glyde-reader']);
+    const grid = document.getElementById('suiteGrid');
+    const rest = window.GLYDE_PRODUCTS.filter((p) => !featuredIds.has(p.id));
+    grid.innerHTML = rest.map((p) => `
+      <article class="bento-tile ${p.theme === 'dark' ? 'tile-dark' : 'tile-light'} reveal">
+        <div class="bento-icon" style="background:${p.accent}">${p.icon}</div>
+        <h3>${p.name}</h3>
+        <p>${p.tagline}</p>
+        <div class="banner-links">
+          <a class="link-arrow" href="products/${p.id}.html">Learn more &rsaquo;</a>
+          <a class="link-arrow" href="https://github.com/Gliderboi/glyde-repo/releases/latest/download/${p.msi}" download>Download &rsaquo;</a>
+        </div>
+        <div class="bento-media">
+          <img src="${p.image}" alt="${p.name}" loading="lazy" />
+        </div>
+      </article>
+    `).join('');
+    if ('IntersectionObserver' in window) {
+      const bio = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); bio.unobserve(e.target); } });
+      }, { threshold: 0.1 });
+      grid.querySelectorAll('.reveal').forEach((el) => bio.observe(el));
+    } else {
+      grid.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spacelight — Glyde Software</title>
+  <meta name="description" content="An immersive spatial theater experience powered by modeled acoustics that turns everyday headphones into a cinema room." />
+  <link rel="stylesheet" href="../assets/css/site.css" />
+</head>
+<body class="theme-dark">
+  <div id="gnavMount"></div>
+
+  <nav class="lnav">
+    <div class="lnav-inner">
+      <span class="lnav-title">Spacelight</span>
+      <div class="lnav-links">
+        <a href="#overview">Overview</a>
+        <a href="#features">Features</a>
+        <a href="#demo">Demo</a>
+        <a href="#specs">Specs</a>
+        <a class="btn btn-primary btn-sm" href="https://github.com/Gliderboi/glyde-repo/releases/latest/download/Spacelight-Setup.msi" download>Download .msi</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="overview">
+    <section class="p-hero">
+      <div class="p-hero-badge">Spatial Theater &middot; v1.0.0</div>
+      <h1>Spacelight</h1>
+      <p>An immersive spatial theater experience powered by modeled acoustics that turns everyday headphones into a cinema room.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/Gliderboi/glyde-repo/releases/latest/download/Spacelight-Setup.msi" download>Download for Windows (.msi)</a>
+        <button class="btn btn-outline-light" type="button" onclick="window.GLYDE_OPEN_DOWNLOADS && window.GLYDE_OPEN_DOWNLOADS()">All Installers</button>
+      </div>
+      <div class="p-hero-img" data-scrub="hero">
+        <img src="../assets/images/spacelight-theater.jpg" alt="Spacelight" />
+      </div>
+    </section>
+
+    <section class="p-section reveal" id="features">
+      <h2>Built for how you work.</h2>
+      <p class="sub">Step inside the soundstage.</p>
+      <div class="feat-grid">
+        
+          <article class="feat-card">
+            <h3>Modeled 3D acoustics</h3>
+            <p>Places voices and instruments in natural space around the listener.</p>
+          </article>
+        
+          <article class="feat-card">
+            <h3>Interactive soundstage</h3>
+            <p>Preview spatial positioning smoothly with visual directional cues.</p>
+          </article>
+        
+          <article class="feat-card">
+            <h3>Headphone-aware safety</h3>
+            <p>Designed to disengage gracefully when switching back to built-in speakers.</p>
+          </article>
+        
+      </div>
+    </section>
+
+    <section class="p-section reveal" id="demo">
+      <h2>Interactive preview.</h2>
+      <p class="sub">Try a live mockup of Spacelight right in your browser before installing.</p>
+      <div class="demo-shell">
+        <div class="window-dots"><i></i><i></i><i></i></div>
+        
+    <div class="spatial-arena" id="spatialArena">
+      <div class="spatial-ring" style="width:96px;height:96px"></div>
+      <div class="spatial-ring" style="width:186px;height:186px"></div>
+      <div class="spatial-listener"></div>
+      <div class="spatial-source" id="spatialSource"></div>
+    </div>
+    <p style="margin:14px 0 0;font-size:13px;opacity:0.65;text-align:center">Move your pointer across the soundstage to steer the audio source around the listener.</p>
+      </div>
+    </section>
+
+    <section class="p-section reveal" id="specs">
+      <h2>Technical specifications.</h2>
+      <p class="sub">Standalone per-user Windows Installer with Desktop &amp; Start Menu shortcuts.</p>
+      <div class="specs-table">
+        <div class="spec-row"><span>Platform</span><span>Windows 10 / 11 (x64)</span></div><div class="spec-row"><span>Installer</span><span>Standalone MSI (per-user)</span></div><div class="spec-row"><span>Version</span><span>1.0.0</span></div><div class="spec-row"><span>Download Size</span><span>785.95 MB</span></div>
+        <div class="spec-row"><span>Setup File</span><span><code>Spacelight-Setup.msi</code></span></div>
+      </div>
+      <div style="text-align:center;margin-top:44px">
+        <a class="btn btn-primary" href="https://github.com/Gliderboi/glyde-repo/releases/latest/download/Spacelight-Setup.msi" download>Download Spacelight (785.95 MB)</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Glyde Software &middot; <a href="../index.html">Home</a> &middot; <a href="#" onclick="window.GLYDE_OPEN_DOWNLOADS && window.GLYDE_OPEN_DOWNLOADS(); return false;">Downloads</a></p>
+  </footer>
+
+  <script>window.GLYDE_BASE = '../';</script>
+  <script src="../assets/js/products.js"></script>
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>
