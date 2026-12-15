@@ -1,5 +1,5 @@
 param(
-    [string]$ReleaseBaseUrl = "https://github.com/Gliderboi/glyde-repo/releases/latest/download"
+    [string]$ReleaseBaseUrl = "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download"
 )
 
 $ErrorActionPreference = 'Stop'

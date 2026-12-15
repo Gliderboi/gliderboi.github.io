@@ -1,6 +1,6 @@
 (function () {
   const base = window.GLYDE_BASE || '';
-  const releaseBase = 'https://github.com/Gliderboi/glyde-repo/releases/latest/download';
+  const releaseBase = 'https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download';
   const products = window.GLYDE_PRODUCTS || [];
   const categories = ['Connectivity', 'Productivity', 'Audio', 'System & AI'];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

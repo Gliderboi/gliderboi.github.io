@@ -1,13 +1,13 @@
 {
     "schemaVersion":  1,
-    "generatedAt":  "2026-12-15T12:45:30.9407789Z",
-    "releaseBase":  "https://github.com/Gliderboi/glyde-repo/releases/latest/download",
+    "generatedAt":  "2026-12-15T15:08:59.5796304Z",
+    "releaseBase":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download",
     "apps":  {
                  "dex-bridge":  {
                                     "name":  "DeX Bridge Pro",
                                     "version":  "1.0.0",
                                     "file":  "DeXBridgePro-Setup.msi",
-                                    "url":  "https://github.com/Gliderboi/glyde-repo/releases/latest/download/DeXBridgePro-Setup.msi",
+                                    "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/DeXBridgePro-Setup.msi",
                                     "sizeBytes":  84824684,
                                     "sha256":  "8ec45d477d3dc9a19866b184480f9c0bc72b43e2e632bb98e419bb50118b7474",
                                     "notes":  "Initial standalone MSI release."
@@ -16,7 +16,7 @@
                                       "name":  "Glyde Reader",
                                       "version":  "1.6.0",
                                       "file":  "GlydeReader-Setup.msi",
-                                      "url":  "https://github.com/Gliderboi/glyde-repo/releases/latest/download/GlydeReader-Setup.msi",
+                                      "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/GlydeReader-Setup.msi",
                                       "sizeBytes":  160944128,
                                       "sha256":  "bdd0752e7aefc5fa90bcb216aabf5ea3bf52523acd77bfe17793cc16e35e5189",
                                       "notes":  "Rebranded from Glass Reader to Glyde Reader."
@@ -25,7 +25,7 @@
                                   "name":  "Glyde EQ",
                                   "version":  "1.0.0",
                                   "file":  "GlydeEQ-Setup.msi",
-                                  "url":  "https://github.com/Gliderboi/glyde-repo/releases/latest/download/GlydeEQ-Setup.msi",
+                                  "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/GlydeEQ-Setup.msi",
                                   "sizeBytes":  118784,
                                   "sha256":  "68d144773c2b7ae140efd0f5bf495351aa283db2751d674e68a72fc32fe41686",
                                   "notes":  "Rebranded from GlassEQ to Glyde EQ."
@@ -34,7 +34,7 @@
                                      "name":  "Office Apps",
                                      "version":  "1.0.0",
                                      "file":  "OfficeApps-Setup.msi",
-                                     "url":  "https://github.com/Gliderboi/glyde-repo/releases/latest/download/OfficeApps-Setup.msi",
+                                     "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/OfficeApps-Setup.msi",
                                      "sizeBytes":  1384448,
                                      "sha256":  "28afa9eb8ccc3aa89e1bee9c59c8aa00f4b9329359f501400aedaaf786013f59",
                                      "notes":  "Write, Cells, and Slides native suite."
@@ -43,7 +43,7 @@
                                    "name":  "PaperDesk",
                                    "version":  "1.0.0",
                                    "file":  "PaperDesk-Setup.msi",
-                                   "url":  "https://github.com/Gliderboi/glyde-repo/releases/latest/download/PaperDesk-Setup.msi",
+                                   "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/PaperDesk-Setup.msi",
                                    "sizeBytes":  106401792,
                                    "sha256":  "a1c46eff4512d92859753b9e8393817fafd07f25202855fc1a636e21b2e1403e",
                                    "notes":  "Guided manual duplex and booklet printing."
@@ -52,7 +52,7 @@
                                  "name":  "Rockerz",
                                  "version":  "1.0.0",
                                  "file":  "Rockerz-Setup.msi",
-                                 "url":  "https://github.com/Gliderboi/glyde-repo/releases/latest/download/Rockerz-Setup.msi",
+                                 "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/Rockerz-Setup.msi",
                                  "sizeBytes":  663552,
                                  "sha256":  "1c0c28857553777c88a8c74a708f0c6c3dbac213a14af188028c35a2497844b8",
                                  "notes":  "Audio companion and sound profile control."
@@ -61,7 +61,7 @@
                                     "name":  "Spacelight",
                                     "version":  "1.0.0",
                                     "file":  "Spacelight-Setup.msi",
-                                    "url":  "https://github.com/Gliderboi/glyde-repo/releases/latest/download/Spacelight-Setup.msi",
+                                    "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/Spacelight-Setup.msi",
                                     "sizeBytes":  824123392,
                                     "sha256":  "21955e51cdf2e2880570ec3b41b453610e4f3253b8658f36c55d7ce8e544a352",
                                     "notes":  "Spatial media theater release."
@@ -70,7 +70,7 @@
                                 "name":  "Safari",
                                 "version":  "1.0.0",
                                 "file":  "Safari-Setup.msi",
-                                "url":  "https://github.com/Gliderboi/glyde-repo/releases/latest/download/Safari-Setup.msi",
+                                "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/Safari-Setup.msi",
                                 "sizeBytes":  6213632,
                                 "sha256":  "9dc7fa4f626b436563b51bfdc830c75ce7ebd41a4fdcfe06baba2b844b8f7532",
                                 "notes":  ".NET 10 WebView2 browser release."
@@ -79,7 +79,7 @@
                                           "name":  "Windows PlayTool",
                                           "version":  "1.0.0",
                                           "file":  "WindowsPlayTool-Setup.msi",
-                                          "url":  "https://github.com/Gliderboi/glyde-repo/releases/latest/download/WindowsPlayTool-Setup.msi",
+                                          "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/WindowsPlayTool-Setup.msi",
                                           "sizeBytes":  256590184,
                                           "sha256":  "62ca18ed21d4f1bca03a6e3537c8c516fd585fdd3bd08dab650db7912e0dcc1b",
                                           "notes":  "Search, Space-to-preview, Drop, and Unfold Blur."
@@ -88,7 +88,7 @@
                                   "name":  "Glyde AI",
                                   "version":  "1.0.0",
                                   "file":  "GlydeAI-Setup.msi",
-                                  "url":  "https://github.com/Gliderboi/glyde-repo/releases/latest/download/GlydeAI-Setup.msi",
+                                  "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/GlydeAI-Setup.msi",
                                   "sizeBytes":  227488488,
                                   "sha256":  "d4aa87b3b09b38d07b389a83af317195813d857fddb0d9b824e71be9209e37f3",
                                   "notes":  "Conversational Windows assistant (Alt + Space)."
@@ -97,7 +97,7 @@
                               "name":  "Drop",
                               "version":  "1.0.0",
                               "file":  "Drop-Setup.msi",
-                              "url":  "https://github.com/Gliderboi/glyde-repo/releases/latest/download/Drop-Setup.msi",
+                              "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/Drop-Setup.msi",
                               "sizeBytes":  94208,
                               "sha256":  "4dc4941ce71103cc63450c4cf3b8f8023e5fa442b81e7f34863dcaab40cbe4d7",
                               "notes":  "Direct local Wi-Fi file drop."
@@ -106,7 +106,7 @@
                                 "name":  "Search",
                                 "version":  "1.0.0",
                                 "file":  "Search-Setup.msi",
-                                "url":  "https://github.com/Gliderboi/glyde-repo/releases/latest/download/Search-Setup.msi",
+                                "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/Search-Setup.msi",
                                 "sizeBytes":  73728,
                                 "sha256":  "c8aa14b2be8f7b5a73015e57cb455fe984cf3240f1671d1f4cfaf95597226285",
                                 "notes":  "Spotlight-fast launcher (Ctrl + Space)."

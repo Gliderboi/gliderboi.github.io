@@ -134,7 +134,7 @@ for (const p of products) {
         <a href="#features">Features</a>
         <a href="#demo">Demo</a>
         <a href="#specs">Specs</a>
-        <a class="btn btn-primary btn-sm" href="https://github.com/Gliderboi/glyde-repo/releases/latest/download/${p.msi}" download>Download .msi</a>
+        <a class="btn btn-primary btn-sm" href="https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/${p.msi}" download>Download .msi</a>
       </div>
     </div>
   </nav>
@@ -145,7 +145,7 @@ for (const p of products) {
       <h1>${p.name}</h1>
       <p>${p.description}</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="https://github.com/Gliderboi/glyde-repo/releases/latest/download/${p.msi}" download>Download for Windows (.msi)</a>
+        <a class="btn btn-primary" href="https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/${p.msi}" download>Download for Windows (.msi)</a>
         <button class="btn ${isDark ? 'btn-outline-light' : 'btn-outline-dark'}" type="button" onclick="window.GLYDE_OPEN_DOWNLOADS && window.GLYDE_OPEN_DOWNLOADS()">All Installers</button>
       </div>
       <div class="p-hero-img" data-scrub="hero">
@@ -183,7 +183,7 @@ for (const p of products) {
         <div class="spec-row"><span>Setup File</span><span><code>${p.msi}</code></span></div>
       </div>
       <div style="text-align:center;margin-top:44px">
-        <a class="btn btn-primary" href="https://github.com/Gliderboi/glyde-repo/releases/latest/download/${p.msi}" download>Download ${p.name} (${p.size})</a>
+        <a class="btn btn-primary" href="https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/${p.msi}" download>Download ${p.name} (${p.size})</a>
       </div>
     </section>
   </main>
