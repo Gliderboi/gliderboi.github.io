@@ -1,0 +1,16 @@
+{
+  "name": "Glyde Software",
+  "short_name": "Glyde",
+  "description": "Minimalist suite of apps for Windows, with Android and Linux editions in progress.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#0071e3",
+  "icons": [
+    {
+      "src": "assets/images/hero-suite.jpg",
+      "sizes": "1920x1080",
+      "type": "image/jpeg"
+    }
+  ]
+}

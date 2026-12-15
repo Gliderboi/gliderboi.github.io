@@ -35,6 +35,7 @@ window.GLYDE_PRODUCTS = [
     theme: 'light',
     accent: '#0071e3',
     badge: 'Formerly Glass Reader',
+    crossPlatform: true,
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v18H4.5A2.5 2.5 0 0 1 2 18.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v18h7.5a2.5 2.5 0 0 0 2.5-2.5z"/></svg>`,
     features: [
       ['Independent split view', 'Read two documents side-by-side, each with its own tabs, zoom, and reading tools.'],
@@ -57,6 +58,7 @@ window.GLYDE_PRODUCTS = [
     theme: 'dark',
     accent: '#bf5af2',
     badge: 'Formerly GlassEQ',
+    crossPlatform: true,
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4"/><path d="M8 6v12"/><path d="M12 3v18"/><path d="M16 7v10"/><path d="M20 11v2"/></svg>`,
     features: [
       ['System-wide 32-bit float', 'Shapes Spotify, YouTube, Apple Music, and games with zero quantization noise.'],
@@ -79,6 +81,7 @@ window.GLYDE_PRODUCTS = [
     theme: 'light',
     accent: '#ff9f0a',
     badge: '3-App Suite',
+    crossPlatform: true,
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>`,
     features: [
       ['Write', 'Focused word processor opening and saving .docx directly back with Ctrl + S.'],
@@ -101,6 +104,7 @@ window.GLYDE_PRODUCTS = [
     theme: 'light',
     accent: '#1d1d1f',
     badge: 'Booklet & Duplex',
+    crossPlatform: true,
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>`,
     features: [
       ['Guided manual duplex', 'Clear visual prompts show exactly how to reload sheets without wasting paper.'],
@@ -123,6 +127,7 @@ window.GLYDE_PRODUCTS = [
     theme: 'dark',
     accent: '#ff375f',
     badge: 'Audio Companion',
+    crossPlatform: true,
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v3a2 2 0 0 0 2 2h2v-6H5a2 2 0 0 0-2 1z"/><path d="M21 14v3a2 2 0 0 1-2 2h-2v-6h2a2 2 0 0 1 2 1z"/><path d="M3 14a9 9 0 0 1 18 0"/></svg>`,
     features: [
       ['Instant battery readout', 'Check charge levels at a glance right from a calm, minimal interface.'],
@@ -145,6 +150,7 @@ window.GLYDE_PRODUCTS = [
     theme: 'dark',
     accent: '#5e5ce6',
     badge: 'Spatial Theater',
+    crossPlatform: true,
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4"/><path d="M19.1 4.9a10 10 0 0 1 0 14.2"/><path d="M4.9 19.1a10 10 0 0 1 0-14.2"/></svg>`,
     features: [
       ['Modeled 3D acoustics', 'Places voices and instruments in natural space around the listener.'],
@@ -167,6 +173,7 @@ window.GLYDE_PRODUCTS = [
     theme: 'light',
     accent: '#007aff',
     badge: '.NET 10 Native',
+    crossPlatform: true,
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/></svg>`,
     features: [
       ['Minimalist toolbar', 'Frosted unified address bar and favorite tiles that stay out of your way.'],
@@ -211,6 +218,7 @@ window.GLYDE_PRODUCTS = [
     theme: 'dark',
     accent: '#64d2ff',
     badge: 'Alt + Space',
+    crossPlatform: true,
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>`,
     features: [
       ['Real Windows actions', 'Check disk usage, adjust volume or brightness, inspect memory, and locate files.'],
@@ -233,6 +241,7 @@ window.GLYDE_PRODUCTS = [
     theme: 'light',
     accent: '#007aff',
     badge: 'Local Wi-Fi',
+    crossPlatform: true,
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 17a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2"/></svg>`,
     features: [
       ['Zero cloud uploads', 'Files travel strictly over your private Wi-Fi network straight to Downloads.'],

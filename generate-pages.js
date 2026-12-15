@@ -146,7 +146,10 @@ for (const p of products) {
       <p>${p.description}</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/${p.msi}" download>Download for Windows (.msi)</a>
-        <button class="btn ${isDark ? 'btn-outline-light' : 'btn-outline-dark'}" type="button" onclick="window.GLYDE_OPEN_DOWNLOADS && window.GLYDE_OPEN_DOWNLOADS()">All Installers</button>
+        ${p.crossPlatform ? `
+        <a class="btn ${isDark ? 'btn-outline-light' : 'btn-outline-dark'}" href="https://github.com/Gliderboi/gliderboi.github.io/blob/main/CROSS_PLATFORM.md#android-apk">Android (.apk) &middot; Preview</a>
+        <a class="btn ${isDark ? 'btn-outline-light' : 'btn-outline-dark'}" href="https://github.com/Gliderboi/gliderboi.github.io/blob/main/CROSS_PLATFORM.md#linux-appimage">Linux (.AppImage) &middot; Preview</a>
+        ` : `<button class="btn ${isDark ? 'btn-outline-light' : 'btn-outline-dark'}" type="button" onclick="window.GLYDE_OPEN_DOWNLOADS && window.GLYDE_OPEN_DOWNLOADS()">All Installers</button>`}
       </div>
       <div class="p-hero-img" data-scrub="hero">
         <img src="../${p.image}" alt="${p.name}" />
@@ -180,6 +183,7 @@ for (const p of products) {
       <p class="sub">Standalone per-user Windows Installer with Desktop &amp; Start Menu shortcuts.</p>
       <div class="specs-table">
         ${p.specs.map(([k, v]) => `<div class="spec-row"><span>${k}</span><span>${v}</span></div>`).join('')}
+        ${p.crossPlatform ? `<div class="spec-row"><span>Other Platforms</span><span>Android (.apk) &amp; Linux (.AppImage) &mdash; <a href="https://github.com/Gliderboi/gliderboi.github.io/blob/main/CROSS_PLATFORM.md" style="color:#0071e3">Build roadmap</a></span></div>` : ''}
         <div class="spec-row"><span>Setup File</span><span><code>${p.msi}</code></span></div>
       </div>
       <div style="text-align:center;margin-top:44px">

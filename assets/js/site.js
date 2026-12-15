@@ -65,7 +65,7 @@
               <span class="panel-app-icon" style="background:${p.accent}">${p.icon}</span>
               <span>
                 <strong>${p.name}</strong>
-                <span>${p.msi} &middot; ${p.size}</span>
+                <span>${p.msi} &middot; ${p.size}${p.crossPlatform ? ' &middot; Win / Android / Linux' : ' &middot; Windows'}</span>
               </span>
             </span>
             <span style="font-size:12px;color:#0071e3;font-weight:600;white-space:nowrap">Download &darr;</span>
@@ -325,4 +325,8 @@
   initReveals();
   initStory();
   initDemos();
+
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register(`${base}sw.js`).catch(() => {});
+  }
 })();
