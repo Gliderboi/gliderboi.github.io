@@ -81,6 +81,10 @@
             <div class="panel-label">Windows Installers (.msi) &mdash; Continuity, Web &amp; AI</div>
             <div class="panel-list">${right.map(renderDlRow).join('')}</div>
           </div>
+          <div style="grid-column:1 / -1;font-size:12px;opacity:0.65;padding-top:14px;border-top:1px solid rgba(128,128,138,0.18);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+            <span>Windows SmartScreen tip: installers are currently unsigned &mdash; click <strong>More info &rarr; Run anyway</strong> to install.</span>
+            <a href="${base}updates/manifest.json" style="color:#0071e3;font-weight:500">Verify SHA-256 checksums &rsaquo;</a>
+          </div>
         `;
       } else {
         panelInner.style.gridTemplateColumns = '1.35fr 1fr';

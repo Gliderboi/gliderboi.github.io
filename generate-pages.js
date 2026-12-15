@@ -184,6 +184,7 @@ for (const p of products) {
       </div>
       <div style="text-align:center;margin-top:44px">
         <a class="btn btn-primary" href="https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/${p.msi}" download>Download ${p.name} (${p.size})</a>
+        <p style="margin:14px auto 0;max-width:520px;font-size:12px;opacity:0.62">Unsigned preview build: if Windows SmartScreen appears, click <strong>More info &rarr; Run anyway</strong>. <a href="../updates/manifest.json" style="color:#0071e3">SHA-256 manifest</a>.</p>
       </div>
     </section>
   </main>
