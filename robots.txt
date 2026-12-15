@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gliderboi.github.io/sitemap.xml
