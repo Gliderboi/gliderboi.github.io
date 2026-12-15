@@ -1,0 +1,84 @@
+/* Inter (SIL Open Font License, see fonts/Inter-LICENSE.txt): one variable font, every weight, with an optical-size
+   axis so big text gets display-style spacing automatically, the way SF Pro Text / Display do. */
+@font-face { font-family: "Inter"; src: url("fonts/InterVariable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: block; }
+@font-face { font-family: "Inter"; src: url("fonts/InterVariable-Italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: block; }
+:root {
+  --font: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --mono: "SF Mono", "Cascadia Code", "Cascadia Mono", Consolas, monospace;
+  --label: #1d1d1f;
+  --label2: rgba(60, 60, 67, .64);
+  --label3: rgba(60, 60, 67, .34);
+  --sep: rgba(60, 60, 67, .14);
+  --fill: rgba(120, 120, 128, .12);
+  --fill2: rgba(120, 120, 128, .2);
+  --accent: #007AFF;
+  --accent-text: #fff;
+  --red: #FF3B30;
+  --green: #34C759;
+  --glass: rgba(246, 246, 248, .74);
+  --glass-strong: rgba(250, 250, 252, .9);
+  --content: #ffffff;
+  --sidebar: rgba(232, 232, 236, .62);
+  --hover: rgba(0, 0, 0, .05);
+  --caption: #f3f3f5;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --label: #f5f5f7;
+    --label2: rgba(235, 235, 245, .62);
+    --label3: rgba(235, 235, 245, .3);
+    --sep: rgba(84, 84, 88, .55);
+    --fill: rgba(118, 118, 128, .24);
+    --fill2: rgba(118, 118, 128, .34);
+    --accent: #0A84FF;
+    --red: #FF453A;
+    --green: #30D158;
+    --glass: rgba(32, 32, 34, .66);
+    --glass-strong: rgba(36, 36, 38, .9);
+    --content: #1e1e1e;
+    --sidebar: rgba(44, 44, 46, .58);
+    --hover: rgba(255, 255, 255, .06);
+    --caption: #2b2b2d;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; height: 100%; overflow: hidden;
+  font-family: var(--font); font-size: 13px; color: var(--label);
+  font-optical-sizing: auto; font-feature-settings: "cv11", "ss03"; /* single-storey a, round quotes: closer to the macOS look */
+  -webkit-font-smoothing: antialiased; user-select: none; cursor: default;
+}
+body { background: var(--glass); }
+button { font: inherit; color: inherit; }
+.drag { -webkit-app-region: drag; }
+.nodrag, button, input, a { -webkit-app-region: no-drag; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--fill2); border-radius: 10px; border: 3px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* window controls (close / minimize / zoom) */
+.lights { display: flex; gap: 8px; align-items: center; padding: 0 14px; height: 100%; }
+.lights button {
+  width: 12px; height: 12px; border-radius: 50%; border: 0; padding: 0; display: grid; place-items: center;
+  box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .12);
+}
+.lights .c { background: #FF5F57; } .lights .m { background: #FEBC2E; } .lights .z { background: #28C840; }
+.lights svg { width: 8px; height: 8px; opacity: 0; stroke: rgba(0, 0, 0, .55); stroke-width: 1.6; stroke-linecap: round; fill: none; }
+.lights:hover svg { opacity: 1; }
+body.blurred .lights button { background: var(--fill2); }
+
+.btn {
+  height: 28px; padding: 0 14px; border-radius: 7px; border: 0; background: var(--fill); font-size: 13px; font-weight: 500;
+}
+.btn:hover { background: var(--fill2); }
+.btn.primary { background: var(--accent); color: #fff; }
+.btn.primary:hover { filter: brightness(1.08); }
+.link { color: var(--accent); background: none; border: 0; padding: 0; font-size: 13px; cursor: pointer; }
+.link:hover { text-decoration: underline; }
+
+.avatar {
+  width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 600; font-size: 24px;
+  background: linear-gradient(180deg, #A5ABB6, #858994); letter-spacing: .5px; flex: none;
+}

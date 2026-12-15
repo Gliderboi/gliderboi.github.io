@@ -36,6 +36,8 @@ window.GLYDE_PRODUCTS = [
     accent: '#0071e3',
     badge: 'Formerly Glass Reader',
     crossPlatform: true,
+    apk: 'GlydeReader-Android.apk',
+    appimage: 'GlydeReader-Linux.AppImage',
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v18H4.5A2.5 2.5 0 0 1 2 18.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v18h7.5a2.5 2.5 0 0 0 2.5-2.5z"/></svg>`,
     features: [
       ['Independent split view', 'Read two documents side-by-side, each with its own tabs, zoom, and reading tools.'],
@@ -82,6 +84,8 @@ window.GLYDE_PRODUCTS = [
     accent: '#ff9f0a',
     badge: '3-App Suite',
     crossPlatform: true,
+    apk: 'OfficeApps-Android.apk',
+    appimage: 'OfficeApps-Linux.AppImage',
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>`,
     features: [
       ['Write', 'Focused word processor opening and saving .docx directly back with Ctrl + S.'],
@@ -105,6 +109,8 @@ window.GLYDE_PRODUCTS = [
     accent: '#1d1d1f',
     badge: 'Booklet & Duplex',
     crossPlatform: true,
+    apk: 'PaperDesk-Android.apk',
+    appimage: 'PaperDesk-Linux.AppImage',
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>`,
     features: [
       ['Guided manual duplex', 'Clear visual prompts show exactly how to reload sheets without wasting paper.'],
@@ -151,6 +157,8 @@ window.GLYDE_PRODUCTS = [
     accent: '#5e5ce6',
     badge: 'Spatial Theater',
     crossPlatform: true,
+    apk: 'Spacelight-Android.apk',
+    appimage: 'Spacelight-Linux.AppImage',
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4"/><path d="M19.1 4.9a10 10 0 0 1 0 14.2"/><path d="M4.9 19.1a10 10 0 0 1 0-14.2"/></svg>`,
     features: [
       ['Modeled 3D acoustics', 'Places voices and instruments in natural space around the listener.'],
@@ -242,6 +250,8 @@ window.GLYDE_PRODUCTS = [
     accent: '#007aff',
     badge: 'Local Wi-Fi',
     crossPlatform: true,
+    apk: 'Drop-Android.apk',
+    appimage: 'Drop-Linux.AppImage',
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 17a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2"/></svg>`,
     features: [
       ['Zero cloud uploads', 'Files travel strictly over your private Wi-Fi network straight to Downloads.'],

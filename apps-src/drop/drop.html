@@ -1,0 +1,79 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Drop</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="drop.css">
+  <script src="common.js"></script>
+</head>
+<body>
+  <div id="app">
+    <aside class="sidebar">
+      <div class="sb-top drag"></div>
+      <div class="sb-scroll">
+        <div class="sb-group">Drop</div>
+        <button class="sb-item active" data-view="nearby">
+          <svg viewBox="0 0 20 20"><circle cx="10" cy="11" r="1.6" class="f"/><path d="M6.5 14.2a5 5 0 0 1 0-6.4M13.5 7.8a5 5 0 0 1 0 6.4M4 16.6a8.5 8.5 0 0 1 0-11.2M16 5.4a8.5 8.5 0 0 1 0 11.2"/></svg>Nearby</button>
+        <button class="sb-item" data-view="recents">
+          <svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.2"/><path d="M10 6v4.3l2.8 1.7"/></svg>Recents<span class="badge" id="recentCount"></span></button>
+        <button class="sb-item" data-act="downloads">
+          <svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.2"/><path d="M10 6v7M7 10.5l3 3 3-3"/></svg>Downloads</button>
+        <div class="sb-group">Phones</div>
+        <div id="sbPhones"></div>
+        <button class="sb-item add" id="addPhone">
+          <svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.2"/><path d="M10 6.5v7M6.5 10h7"/></svg>Add Phone…</button>
+      </div>
+      <div class="sb-foot" id="recvChip"></div>
+    </aside>
+
+    <main>
+      <header class="titlebar drag"><div class="ttl" id="ttl">Drop</div></header>
+
+      <section class="view" id="nearby">
+        <div id="btOff" class="notice hidden">
+          <svg viewBox="0 0 24 24"><path d="M7 7l10 10-5 5V2l5 5L7 17"/></svg>
+          <div><b>Bluetooth is off</b><span>Drop sends files to your phone over Bluetooth.</span></div>
+          <button class="btn primary" id="radioOn">Turn On</button>
+        </div>
+        <div id="incoming"></div>
+        <div class="people-wrap">
+          <div id="people"></div>
+          <div id="empty" class="empty hidden">
+            <div class="empty-ic"><svg viewBox="0 0 48 48"><rect x="15" y="5" width="18" height="38" rx="4.5"/><path d="M21.5 38h5"/></svg></div>
+            <div class="big">No phones nearby</div>
+            <div class="sub">On your phone, swipe down → Quick Share → Everyone, or pair it over Bluetooth.</div>
+            <button class="btn primary" id="emptyAdd">Add Phone…</button>
+          </div>
+        </div>
+        <div class="radar-zone">
+          <div class="radar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="logo-float">
+            <svg class="logo" viewBox="0 0 64 64"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#64D2FF"/><stop offset="1" stop-color="#0A6CFF"/></linearGradient></defs>
+              <circle cx="32" cy="32" r="30" fill="url(#lg)"/><path d="M16 30a16 16 0 0 1 32 0" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/><path d="M22.5 31a9.5 9.5 0 0 1 19 0" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="3" stroke-linecap="round"/><path d="M32 26v20M25 39l7 7 7-7" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="msg">Drop lets you share files with your phone instantly — over Wi-Fi with Quick Share, or Bluetooth.</div>
+          <label class="discover">Allow me to be discovered by:
+            <select id="mode">
+              <option value="off">No One</option>
+              <option value="paired">Paired Phones</option>
+              <option value="everyone">Everyone for 10 Minutes</option>
+            </select>
+          </label>
+          <div class="pcname" id="pcName"></div>
+        </div>
+      </section>
+
+      <section class="view hidden" id="recents">
+        <div class="rec-head"><div class="rec-title">Recents</div><button class="link" id="clearHist">Clear</button></div>
+        <div id="recList"></div>
+        <div id="recEmpty" class="empty hidden"><div class="big">No transfers yet</div><div class="sub">Files you send and receive with Drop appear here.</div></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="sheet-back" id="sheetBack"><div class="sheet" id="sheet"></div></div>
+  <script src="drop.js"></script>
+</body>
+</html>

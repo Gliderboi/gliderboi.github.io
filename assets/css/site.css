@@ -301,6 +301,72 @@ body.theme-dark .panel-app strong + span { color: var(--ink-light-muted); }
 
 .gnav-cta:hover { background: var(--accent-hover); transform: translateY(-1px); }
 
+.gnav-burger {
+  display: none;
+  background: none;
+  border: 0;
+  color: inherit;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  place-items: center;
+  cursor: pointer;
+}
+.gnav-burger:hover { background: rgba(128, 128, 138, 0.14); }
+.gnav-burger svg { width: 20px; height: 20px; }
+
+.mobile-drawer {
+  position: fixed;
+  top: 48px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(251, 251, 253, 0.98);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  padding: 20px 20px 40px;
+  overflow-y: auto;
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.3s var(--ease-apple), opacity 0.25s var(--ease-apple);
+  z-index: 985;
+}
+body.theme-dark .mobile-drawer {
+  background: rgba(12, 12, 16, 0.98);
+  color: var(--ink-light);
+}
+.mobile-drawer.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+.mobile-drawer-cat {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin: 18px 0 8px;
+}
+.mobile-drawer a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 10px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--border-light);
+}
+body.theme-dark .mobile-drawer a { border-bottom-color: var(--border-dark); }
+.mobile-drawer .panel-app-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  flex-shrink: 0;
+}
+.mobile-drawer .panel-app-icon svg { width: 17px; height: 17px; display: block; }
+
 /* Product Local Nav (on individual product pages) */
 .lnav {
   position: sticky;
@@ -919,6 +985,9 @@ body.theme-dark footer {
   .dl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gnav-panel-inner { grid-template-columns: 1fr; gap: 24px; }
   .gnav-menu { display: none; }
+  .gnav-burger { display: grid; }
+  .lnav-links { gap: 12px; }
+  .lnav-links a:not(.btn) { display: none; }
 }
 
 @media (max-width: 600px) {

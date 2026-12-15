@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' data: blob:; frame-src 'self' file:">
+<title>Glyde Reader</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="glass.css">
+<link rel="stylesheet" href="tools.css">
+<link rel="stylesheet" href="tabs.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sidebar" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="3.6"/><path d="M9.3 4.5v15M5.7 8.2h1.3M5.7 11h1.3M5.7 13.8h1.3"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="6.1"/><path d="M15.2 15.2l4.9 4.9"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h8.2M16.8 7H20M4 12h3.2M11.8 12H20M4 17h10.2M18.8 17H20"/><circle cx="14.5" cy="7" r="2.1"/><circle cx="9.5" cy="12" r="2.1"/><circle cx="16.5" cy="17" r="2.1"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.6 8.4V6.6a2 2 0 0 1 2-2h3.5c.55 0 1.05.2 1.43.6l1.3 1.3h6.57a2 2 0 0 1 2 2v.9"/><path d="M3.25 10.8a1.6 1.6 0 0 1 1.6-1.8h14.3a1.6 1.6 0 0 1 1.6 1.8l-.85 6.8a2 2 0 0 1-2 1.75H6.1a2 2 0 0 1-2-1.75z"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3.6v10.6M8.3 10.6 12 14.3l3.7-3.7"/><path d="M8.2 7.6H6.6a2 2 0 0 0-2 2v8.3a2 2 0 0 0 2 2h10.8a2 2 0 0 0 2-2V9.6a2 2 0 0 0-2-2h-1.6"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14.2 4.5h5.3v5.3M9.8 19.5H4.5v-5.3M19.5 4.5l-5.8 5.8M4.5 19.5l5.8-5.8"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.4"/><circle cx="12" cy="12" r="2.5"/><path stroke-width="2.4" d="M12 3v1.9M12 19.1V21M3 12h1.9M19.1 12H21M5.64 5.64l1.34 1.34M17.02 17.02l1.34 1.34M5.64 18.36l1.34-1.34M17.02 6.98l1.34-1.34"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.6" height="6.6" rx="1.9"/><rect x="13.4" y="4" width="6.6" height="6.6" rx="1.9"/><rect x="4" y="13.4" width="6.6" height="6.6" rx="1.9"/><rect x="13.4" y="13.4" width="6.6" height="6.6" rx="1.9"/></symbol>
+  <symbol id="i-cursor" viewBox="0 0 24 24"><path d="M5.6 3.9l12.3 7.6-5.2 1.5-2.7 5.1z"/><path d="M12.7 13l4.6 4.6"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13.2V6.4a1.5 1.5 0 0 1 3 0v5.3M11 11.2V4.9a1.5 1.5 0 0 1 3 0v6.3M14 11.2V6.4a1.5 1.5 0 0 1 3 0v7.8c0 3.9-2.5 6.3-6 6.3-2.5 0-4-1.2-5.3-3.3l-2.1-3.4a1.45 1.45 0 0 1 2.3-1.75L8 14.3"/></symbol>
+  <symbol id="i-marker" viewBox="0 0 24 24"><path d="M14.7 4.1l5.2 5.2-8.3 8.3H6.4v-5.2z"/><path d="M11.9 6.9l5.2 5.2"/><path d="M4 21h8.5" stroke="var(--tool-color)" stroke-width="2.6"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4.2 19.8l1.1-4.4L15.7 5a2 2 0 0 1 2.8 0l.5.5a2 2 0 0 1 0 2.8L8.6 18.7z"/><path d="M14 6.7l3.3 3.3"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M5.2 7V5.2h13.6V7M12 5.2v13.6M9.4 18.8h5.2"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M6 4.3h12a1.8 1.8 0 0 1 1.8 1.8v8.3l-5.5 5.4H6a1.8 1.8 0 0 1-1.8-1.8V6.1A1.8 1.8 0 0 1 6 4.3z"/><path d="M14.3 19.8v-3.6a1.8 1.8 0 0 1 1.8-1.8h3.7M8 9h8M8 12.4h4.8"/></symbol>
+  <symbol id="i-eraser" viewBox="0 0 24 24"><path d="M13.7 4.9a2 2 0 0 1 2.8 0l3.6 3.6a2 2 0 0 1 0 2.8L12 19.4H8.3l-4.4-4.4a2 2 0 0 1 0-2.8z"/><path d="M8.7 9.9l6.4 6.4M12 19.4h8"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14.2L4.4 9.6 9 5"/><path d="M4.4 9.6h10.1a5.2 5.2 0 0 1 0 10.4H11"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 14.2l4.6-4.6L15 5"/><path d="M19.6 9.6H9.5a5.2 5.2 0 0 0 0 10.4H13"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M6.5 14.5L12 9l5.5 5.5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6.5 9.5L12 15l5.5-5.5"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 6.5L9 12l5.5 5.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2 8.8-9.4"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.6"/><path d="M15.5 8.5V6.6a2.1 2.1 0 0 0-2.1-2.1H6.6a2.1 2.1 0 0 0-2.1 2.1v6.8a2.1 2.1 0 0 0 2.1 2.1h1.9"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V5.3a1.1 1.1 0 0 1 1.1-1.1h2.8a1.1 1.1 0 0 1 1.1 1.1V7M6.5 7l.9 11.4a2 2 0 0 0 2 1.9h5.2a2 2 0 0 0 2-1.9L17.5 7M10.2 10.8v5.6M13.8 10.8v5.6"/></symbol>
+  <symbol id="i-rotl" viewBox="0 0 24 24"><path d="M4.4 4.6v4.6H9"/><path d="M4.9 9.2a7.6 7.6 0 1 1-.3 4.8"/></symbol>
+  <symbol id="i-rotr" viewBox="0 0 24 24"><path d="M19.6 4.6v4.6H15"/><path d="M19.1 9.2a7.6 7.6 0 1 0 .3 4.8"/></symbol>
+  <symbol id="i-focus" viewBox="0 0 24 24"><path d="M4.5 9V6.6a2.1 2.1 0 0 1 2.1-2.1H9M15 4.5h2.4a2.1 2.1 0 0 1 2.1 2.1V9M19.5 15v2.4a2.1 2.1 0 0 1-2.1 2.1H15M9 19.5H6.6a2.1 2.1 0 0 1-2.1-2.1V15"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7.1 3.5h6.4l4.6 4.6v11a1.9 1.9 0 0 1-1.9 1.9H7.1a1.9 1.9 0 0 1-1.9-1.9V5.4a1.9 1.9 0 0 1 1.9-1.9z"/><path d="M13.5 3.5v4.6h4.6M8.6 12.6h6.8M8.6 16h4.4"/></symbol>
+  <symbol id="i-merge" viewBox="0 0 24 24"><path d="M9 3.5h5.6l3.4 3.4v7.6a1.7 1.7 0 0 1-1.7 1.7H9a1.7 1.7 0 0 1-1.7-1.7V5.2A1.7 1.7 0 0 1 9 3.5z"/><path d="M4.3 7.8v10.5a2.2 2.2 0 0 0 2.2 2.2h7.8M11 9.9h3.6M12.8 8.1v3.6"/></symbol>
+  <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6.3" cy="7" r="2.6"/><circle cx="6.3" cy="17" r="2.6"/><path d="M8.5 8.4L19.8 17.6M8.5 15.6L19.8 6.4"/></symbol>
+  <symbol id="i-pages" viewBox="0 0 24 24"><rect x="3.8" y="3.8" width="7" height="8.4" rx="1.6"/><rect x="13.2" y="3.8" width="7" height="8.4" rx="1.6"/><rect x="3.8" y="14.6" width="7" height="5.6" rx="1.6"/><rect x="13.2" y="14.6" width="7" height="5.6" rx="1.6"/></symbol>
+  <symbol id="i-compress" viewBox="0 0 24 24"><path d="M4.5 9.6h5.1V4.5M19.5 14.4h-5.1v5.1M9.6 9.6L4 4M14.4 14.4L20 20"/></symbol>
+  <symbol id="i-convert" viewBox="0 0 24 24"><path d="M4.6 10.4A7.5 7.5 0 0 1 18 7l1.6 1.6M19.6 4.4v4.2h-4.2M19.4 13.6A7.5 7.5 0 0 1 6 17l-1.6-1.6M4.4 19.6v-4.2h4.2"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.4s6.1 6.3 6.1 10.6a6.1 6.1 0 0 1-12.2 0C5.9 9.7 12 3.4 12 3.4z"/><path d="M9.3 14.6a2.8 2.8 0 0 0 2.4 2.6"/></symbol>
+  <symbol id="i-number" viewBox="0 0 24 24"><path d="M10 4.2 8 19.8M16.2 4.2l-2 15.6M4.8 9.2h14.6M4.2 14.8h14.6"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.6" y="4.6" width="16.8" height="14.8" rx="2.8"/><circle cx="9" cy="9.6" r="1.6"/><path d="M20.4 15.2l-4.6-4.4-8.4 8.6"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.4"/><rect x="9.6" y="9.6" width="4.8" height="4.8" rx="1"/><path d="M9.5 3.6v2.9M14.5 3.6v2.9M9.5 17.5v2.9M14.5 17.5v2.9M3.6 9.5h2.9M3.6 14.5h2.9M17.5 9.5h2.9M17.5 14.5h2.9"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.5l1.7 4.9a3 3 0 0 0 1.9 1.9l4.9 1.7-4.9 1.7a3 3 0 0 0-1.9 1.9L12 20.5l-1.7-4.9a3 3 0 0 0-1.9-1.9L3.5 12l4.9-1.7a3 3 0 0 0 1.9-1.9z"/></symbol>
+  <symbol id="i-scroll" viewBox="0 0 24 24"><rect x="7" y="3.6" width="10" height="16.8" rx="5"/><path d="M12 7.4v3"/></symbol>
+  <symbol id="i-update" viewBox="0 0 24 24"><path d="M12 3.6v9.8M8.4 10l3.6 3.6 3.6-3.6"/><path d="M4.6 15.4v1.9a2.6 2.6 0 0 0 2.6 2.6h9.6a2.6 2.6 0 0 0 2.6-2.6v-1.9"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4.2 10.6 12 4.3l7.8 6.3"/><path d="M6.2 9.1v9.2a1.7 1.7 0 0 0 1.7 1.7h2.7v-5.3a1.4 1.4 0 0 1 1.4-1.4 1.4 1.4 0 0 1 1.4 1.4V20h2.7a1.7 1.7 0 0 0 1.7-1.7V9.1"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.1"/><path d="M12 7.4V12l3.1 2"/></symbol>
+  <symbol id="i-split" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3.2"/><path d="M12 4.5v15"/></symbol>
+  <symbol id="i-motion" viewBox="0 0 24 24"><circle cx="15" cy="12" r="5"/><path d="M3.5 9h4M3.5 12h3M3.5 15h4"/></symbol>
+</svg>
+
+<div id="app" class="t-select side-open">
+  <div class="ambient"></div>
+  <div id="tabstrip"><div id="tabs" role="tablist" aria-label="Open documents"></div><button class="tab-new" id="tabNew" title="New tab (Ctrl T)" aria-label="New tab"><svg class="i"><use href="#i-plus"/></svg></button></div>
+
+  <section id="home" hidden>
+    <nav class="hnav glass panel" aria-label="Home menu" data-lg-strength="20">
+      <div class="hbrand"><img src="icon.png" alt=""><b>Glyde Reader</b></div>
+      <button class="hitem on" data-view="home"><svg class="i"><use href="#i-home"/></svg>Home</button>
+      <button class="hitem" data-view="recent"><svg class="i"><use href="#i-clock"/></svg>Recent</button>
+      <span class="hdiv"></span>
+      <button class="hitem" data-act="open"><svg class="i"><use href="#i-folder"/></svg>Open file…</button>
+      <button class="hitem" data-act="sample"><svg class="i"><use href="#i-doc"/></svg>Sample guide</button>
+      <span class="hgrow"></span>
+      <button class="hitem" data-act="settings"><svg class="i"><use href="#i-gear"/></svg>Settings</button>
+    </nav>
+    <div class="hmain"></div>
+  </section>
+  <main id="viewer" tabindex="-1" aria-label="Document"><div id="pages"></div></main>
+
+  <header id="topbar">
+    <div class="glass bar" id="barLeft">
+      <button class="ib on" id="btnSidebar" title="Sidebar (S)" aria-label="Toggle sidebar" aria-pressed="true"><svg class="i"><use href="#i-sidebar"/></svg></button>
+      <div class="doc-title" id="docTitle">Opening…</div>
+      <label class="chip" for="pageInput" title="Go to page"><input id="pageInput" inputmode="numeric" autocomplete="off" value="1" aria-label="Page number"><span>of <span id="pageTotal">–</span></span></label>
+    </div>
+    <div class="glass bar" id="barZoom">
+      <button class="ib" id="btnZoomOut" title="Zoom out (Ctrl −)" aria-label="Zoom out"><svg class="i"><use href="#i-minus"/></svg></button>
+      <button class="txtbtn" id="zoomLabel" title="Toggle fit width / 100%">100%</button>
+      <button class="ib" id="btnZoomIn" title="Zoom in (Ctrl +)" aria-label="Zoom in"><svg class="i"><use href="#i-plus"/></svg></button>
+    </div>
+    <div class="glass bar" id="barRight">
+      <button class="ib" id="btnSearch" title="Search (Ctrl F)" aria-label="Search"><svg class="i"><use href="#i-search"/></svg></button>
+      <button class="ib" id="btnTools" title="PDF tools (T)" aria-label="PDF tools"><svg class="i"><use href="#i-grid"/></svg></button>
+      <button class="ib hide-narrow" id="btnSave" title="Save a copy with your markup (Ctrl S)" aria-label="Save a copy"><svg class="i"><use href="#i-save"/></svg></button>
+      <button class="ib" id="btnView" title="View options" aria-label="View options"><svg class="i"><use href="#i-sliders"/></svg></button>
+      <button class="ib" id="btnOpen" title="Open PDF (Ctrl O)" aria-label="Open PDF"><svg class="i"><use href="#i-folder"/></svg></button>
+      <button class="ib" id="btnSettings" title="Settings (Ctrl ,)" aria-label="Settings"><svg class="i"><use href="#i-gear"/></svg></button>
+    </div>
+  </header>
+
+  <aside id="sidebar" class="glass panel" aria-label="Pages and outline" data-lg-strength="22">
+    <div class="seg" id="sideSeg" data-on="0"><span class="seg-ind"></span><button class="on" data-tab="0">Pages</button><button data-tab="1">Outline</button></div>
+    <div class="side-scroll" id="thumbs"></div>
+    <div class="side-scroll" id="outline" hidden></div>
+  </aside>
+
+  <div id="searchPanel" class="glass bar pop" role="search">
+    <svg class="i"><use href="#i-search"/></svg>
+    <input id="searchInput" placeholder="Search in document" autocomplete="off" spellcheck="false" aria-label="Search text">
+    <span id="searchCount"></span>
+    <button class="ib" id="searchPrev" title="Previous (Shift Return)" aria-label="Previous match"><svg class="i"><use href="#i-up"/></svg></button>
+    <button class="ib" id="searchNext" title="Next (Return)" aria-label="Next match"><svg class="i"><use href="#i-down"/></svg></button>
+    <button class="ib" id="searchClose" title="Close (Esc)" aria-label="Close search"><svg class="i"><use href="#i-x"/></svg></button>
+  </div>
+
+  <div id="viewMenu" class="glass panel pop" role="dialog" aria-label="View options">
+    <div class="mrow"><div class="mlabel">Zoom</div>
+      <div class="mline"><button class="ib" id="mZoomOut" aria-label="Zoom out"><svg class="i"><use href="#i-minus"/></svg></button><div class="zoomval" id="mZoomVal">100%</div><button class="ib" id="mZoomIn" aria-label="Zoom in"><svg class="i"><use href="#i-plus"/></svg></button></div>
+      <div class="choice" id="fitChoice"><button data-fit="width">Fit width</button><button data-fit="page">Fit page</button><button data-fit="actual">Actual</button></div>
+    </div>
+    <div class="mrow"><div class="mlabel">Page color</div>
+      <div class="choice" id="tintChoice"><button data-tint="white">White</button><button data-tint="sepia">Sepia</button><button data-tint="night">Night</button></div>
+    </div>
+    <div class="mrow"><div class="mlabel">Appearance</div>
+      <div class="choice" id="themeChoice"><button data-theme-set="auto">Auto</button><button data-theme-set="light">Light</button><button data-theme-set="dark">Dark</button></div>
+    </div>
+    <div class="mrow"><div class="mlabel">Pages</div>
+      <div class="mline"><button class="pill-btn" id="mRotL"><svg class="i"><use href="#i-rotl"/></svg>Rotate left</button><button class="pill-btn" id="mRotR"><svg class="i"><use href="#i-rotr"/></svg>Rotate right</button></div>
+      <div class="mline"><button class="pill-btn" id="mFocus"><svg class="i"><use href="#i-focus"/></svg>Focus mode</button><button class="pill-btn" id="btnFull"><svg class="i"><use href="#i-expand"/></svg>Full screen</button></div>
+      <div class="mline"><button class="pill-btn" id="mSample"><svg class="i"><use href="#i-doc"/></svg>Open the sample guide</button></div>
+    </div>
+    <div id="appVersion" class="vfoot" hidden></div>
+  </div>
+
+  <nav id="dock" class="glass bar" aria-label="Tools" data-lg-strength="24">
+    <span class="dock-ind" id="dockInd"></span>
+    <button class="ib tool on" data-tool="select" title="Select text (V)" aria-label="Select text"><svg class="i"><use href="#i-cursor"/></svg></button>
+    <button class="ib tool hide-narrow" data-tool="hand" title="Pan (H)" aria-label="Pan"><svg class="i"><use href="#i-hand"/></svg></button>
+    <button class="ib tool" data-tool="highlight" title="Highlighter (M)" aria-label="Highlighter"><svg class="i"><use href="#i-marker"/></svg></button>
+    <button class="ib tool" data-tool="pen" title="Pen (P)" aria-label="Pen"><svg class="i"><use href="#i-pen"/></svg></button>
+    <button class="ib tool" data-tool="text" title="Add text (X)" aria-label="Add text"><svg class="i"><use href="#i-text"/></svg></button>
+    <button class="ib tool" data-tool="note" title="Note (N)" aria-label="Note"><svg class="i"><use href="#i-note"/></svg></button>
+    <button class="ib tool" data-tool="eraser" title="Eraser (E)" aria-label="Eraser"><svg class="i"><use href="#i-eraser"/></svg></button>
+    <span class="sep hc"></span>
+    <button class="ib hc" id="btnColor" title="Color and stroke" aria-label="Color and stroke"><span class="swatch"></span></button>
+    <span class="sep hc"></span>
+    <button class="ib hc" id="btnUndo" title="Undo (Ctrl Z)" aria-label="Undo" disabled><svg class="i"><use href="#i-undo"/></svg></button>
+    <button class="ib hc hide-narrow" id="btnRedo" title="Redo (Shift Ctrl Z)" aria-label="Redo" disabled><svg class="i"><use href="#i-redo"/></svg></button>
+  </nav>
+
+  <div id="colorPop" class="glass bar pop up" aria-label="Color"></div>
+  <div id="selPop" class="glass bar pop up" aria-label="Selection"></div>
+  <div id="notePop" class="glass panel pop" role="dialog" aria-label="Note">
+    <textarea id="noteText" placeholder="Write a note…" aria-label="Note text"></textarea>
+    <div class="nrow"><span class="meta" id="noteMeta"></span><span style="display:flex;gap:4px"><button class="ib" id="noteDel" title="Delete" aria-label="Delete" style="color:var(--danger)"><svg class="i"><use href="#i-trash"/></svg></button><button class="txtbtn primary" id="noteDone">Done</button></span></div>
+  </div>
+
+  <div id="scrubber" aria-hidden="true"><div id="scrubThumb"></div><div id="scrubBubble" class="glass" data-lg-strength="18">1<span>of 1</span></div></div>
+
+  <button id="focusExit" class="glass ib" style="width:44px;height:44px" title="Show controls (Esc)" aria-label="Show controls"><svg class="i"><use href="#i-focus"/></svg></button>
+  <div id="loader" class="glass bar"><span class="spin"></span><span id="loaderText">Opening…</span></div>
+  <div id="toast" class="glass"></div>
+  <div id="updateBar" class="glass bar" role="status"><svg class="i" style="margin-left:6px;color:var(--accent)"><use href="#i-update"/></svg><span id="updateText">An update is ready.</span><button class="txtbtn primary" id="updateBtn" style="height:32px">Restart now</button><button class="ib" id="updateLater" style="width:32px;height:32px" aria-label="Later"><svg class="i"><use href="#i-x"/></svg></button></div>
+
+  <div id="toolsSheet" class="sheet-scrim" aria-hidden="true"><section class="glass panel sheet" role="dialog" aria-label="PDF tools" id="toolsPanel" data-lg-strength="22"></section></div>
+  <div id="settingsSheet" class="sheet-scrim" aria-hidden="true"><section class="glass panel sheet narrow" role="dialog" aria-label="Settings" id="settingsPanel" data-lg-strength="22"></section></div>
+
+  <div id="dropZone" class="scrim"><div class="glass panel card drop-card"><svg class="i"><use href="#i-doc"/></svg><h2>Drop to open</h2><p>The file stays on your device.</p></div></div>
+  <div id="pwDialog" class="scrim"><form class="glass panel card" id="pwForm">
+    <h2>This document is locked</h2><p id="pwName">Enter the password to open it.</p>
+    <input type="password" id="pwInput" autocomplete="off" placeholder="Password" aria-label="Document password">
+    <div class="err" id="pwErr"></div>
+    <div class="acts"><button type="button" class="txtbtn" id="pwCancel">Cancel</button><button type="submit" class="txtbtn primary">Open</button></div>
+  </form></div>
+  <input type="file" id="fileInput" accept="application/pdf,.pdf" hidden>
+</div>
+
+<script src="vendor/pdf.min.js"></script>
+<script src="vendor/pdf-lib.min.js"></script>
+<script src="bridge.js"></script>
+<script src="glass.js"></script>
+<script src="viewer.js"></script>
+<script src="tabs.js"></script>
+<script src="split.js"></script>
+<script src="tools.js"></script>
+<script src="settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+name: Build Android APKs & Linux AppImages
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'apps-src/**'
+      - '.github/workflows/build-cross-platform.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build-android-and-linux:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: glyde-reader
+            name: Glyde Reader
+            pkg: com.glydesoftware.reader
+            apk: GlydeReader-Android.apk
+            appimage: GlydeReader-Linux.AppImage
+          - id: office-apps
+            name: Office Apps
+            pkg: com.glydesoftware.office
+            apk: OfficeApps-Android.apk
+            appimage: OfficeApps-Linux.AppImage
+          - id: paperdesk
+            name: PaperDesk
+            pkg: com.glydesoftware.paperdesk
+            apk: PaperDesk-Android.apk
+            appimage: PaperDesk-Linux.AppImage
+          - id: spacelight
+            name: Spacelight
+            pkg: com.glydesoftware.spacelight
+            apk: Spacelight-Android.apk
+            appimage: Spacelight-Linux.AppImage
+          - id: drop
+            name: Drop
+            pkg: com.glydesoftware.drop
+            apk: Drop-Android.apk
+            appimage: Drop-Linux.AppImage
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Build Android APK (Capacitor)
+        run: |
+          mkdir -p /tmp/cap-${{ matrix.id }}
+          cd /tmp/cap-${{ matrix.id }}
+          npm init -y
+          npm install --no-audit --no-fund @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+          npx cap init "${{ matrix.name }}" "${{ matrix.pkg }}" --web-dir="$GITHUB_WORKSPACE/apps-src/${{ matrix.id }}"
+          npx cap add android
+          npx cap sync android
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          mkdir -p "$GITHUB_WORKSPACE/dist-out"
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/dist-out/${{ matrix.apk }}"
+          ls -lh "$GITHUB_WORKSPACE/dist-out/${{ matrix.apk }}"
+
+      - name: Build Linux AppImage (Electron)
+        run: |
+          mkdir -p /tmp/elec-${{ matrix.id }}
+          cp -r "$GITHUB_WORKSPACE/apps-src/${{ matrix.id }}" /tmp/elec-${{ matrix.id }}/www
+          cat > /tmp/elec-${{ matrix.id }}/main.js << 'EOF'
+          const { app, BrowserWindow } = require('electron');
+          const path = require('path');
+          function createWindow() {
+            const win = new BrowserWindow({
+              width: 1200,
+              height: 780,
+              autoHideMenuBar: true,
+              webPreferences: { contextIsolation: true }
+            });
+            win.loadFile(path.join(__dirname, 'www', 'index.html'));
+          }
+          app.whenReady().then(createWindow);
+          app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });
+          EOF
+          cat > /tmp/elec-${{ matrix.id }}/package.json << EOF
+          {
+            "name": "${{ matrix.id }}",
+            "productName": "${{ matrix.name }}",
+            "version": "1.0.0",
+            "main": "main.js",
+            "author": "Glyde Software",
+            "description": "${{ matrix.name }} for Linux",
+            "build": {
+              "appId": "${{ matrix.pkg }}",
+              "productName": "${{ matrix.name }}",
+              "files": ["main.js", "www/**/*", "package.json"],
+              "linux": {
+                "target": ["AppImage"],
+                "category": "Utility",
+                "artifactName": "${{ matrix.appimage }}"
+              }
+            }
+          }
+          EOF
+          cd /tmp/elec-${{ matrix.id }}
+          npm install --no-audit --no-fund --save-dev electron electron-builder
+          npx electron-builder --linux AppImage --publish never
+          cp dist/${{ matrix.appimage }} "$GITHUB_WORKSPACE/dist-out/${{ matrix.appimage }}"
+          ls -lh "$GITHUB_WORKSPACE/dist-out/${{ matrix.appimage }}"
+
+      - name: Upload APK & AppImage to GitHub Release v1.0.0
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload v1.0.0 \
+            "$GITHUB_WORKSPACE/dist-out/${{ matrix.apk }}" \
+            "$GITHUB_WORKSPACE/dist-out/${{ matrix.appimage }}" \
+            --clobber

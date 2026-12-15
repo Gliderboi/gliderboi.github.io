@@ -29,11 +29,34 @@
           <nav class="gnav-menu" aria-label="Primary">
             ${menuItems}
           </nav>
-          <button class="gnav-cta" id="quickDlBtn" type="button" style="border:0;cursor:pointer">Installers</button>
+          <div style="display:flex;align-items:center;gap:6px">
+            <button class="gnav-cta" id="quickDlBtn" type="button" style="border:0;cursor:pointer">Installers</button>
+            <button class="gnav-burger" id="gnavBurger" type="button" aria-label="Open menu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+            </button>
+          </div>
         </div>
       </header>
       <div class="gnav-panel" id="gnavPanel" aria-hidden="true">
         <div class="gnav-panel-inner" id="gnavPanelInner"></div>
+      </div>
+      <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+        ${categories.map((cat) => `
+          <div class="mobile-drawer-cat">${cat}</div>
+          ${products.filter((p) => p.category === cat).map((p) => `
+            <a href="${base}products/${p.id}.html">
+              <span class="panel-app-icon" style="background:${p.accent}">${p.icon}</span>
+              <span>${p.name}</span>
+            </a>
+          `).join('')}
+        `).join('')}
+        <div class="mobile-drawer-cat">Direct Windows Installers (.msi)</div>
+        ${products.map((p) => `
+          <a href="${releaseBase}/${p.msi}" download style="justify-content:space-between">
+            <span>${p.name}</span>
+            <span style="font-size:12px;color:#0071e3">${p.size} &darr;</span>
+          </a>
+        `).join('')}
       </div>
       <div class="nav-curtain" id="navCurtain"></div>
     `;
@@ -158,7 +181,19 @@
       });
     });
 
+    const drawer = document.getElementById('mobileDrawer');
+    const burger = document.getElementById('gnavBurger');
+    burger?.addEventListener('click', () => {
+      const open = drawer.classList.toggle('open');
+      drawer.setAttribute('aria-hidden', String(!open));
+    });
+
     document.getElementById('quickDlBtn')?.addEventListener('click', () => {
+      if (window.innerWidth <= 960 && drawer) {
+        const open = drawer.classList.toggle('open');
+        drawer.setAttribute('aria-hidden', String(!open));
+        return;
+      }
       if (activeCat === 'Downloads') closeAll(); else openCat('Downloads');
     });
 

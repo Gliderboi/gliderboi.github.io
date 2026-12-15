@@ -146,9 +146,11 @@ for (const p of products) {
       <p>${p.description}</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/${p.msi}" download>Download for Windows (.msi)</a>
-        ${p.crossPlatform ? `
-        <a class="btn ${isDark ? 'btn-outline-light' : 'btn-outline-dark'}" href="https://github.com/Gliderboi/gliderboi.github.io/blob/main/CROSS_PLATFORM.md#android-apk">Android (.apk) &middot; Preview</a>
-        <a class="btn ${isDark ? 'btn-outline-light' : 'btn-outline-dark'}" href="https://github.com/Gliderboi/gliderboi.github.io/blob/main/CROSS_PLATFORM.md#linux-appimage">Linux (.AppImage) &middot; Preview</a>
+        ${p.apk ? `
+        <a class="btn ${isDark ? 'btn-outline-light' : 'btn-outline-dark'}" href="https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/${p.apk}" download>Android (.apk)</a>
+        <a class="btn ${isDark ? 'btn-outline-light' : 'btn-outline-dark'}" href="https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/${p.appimage}" download>Linux (.AppImage)</a>
+        ` : p.crossPlatform ? `
+        <a class="btn ${isDark ? 'btn-outline-light' : 'btn-outline-dark'}" href="https://github.com/Gliderboi/gliderboi.github.io/blob/main/CROSS_PLATFORM.md">Android &amp; Linux Roadmap</a>
         ` : `<button class="btn ${isDark ? 'btn-outline-light' : 'btn-outline-dark'}" type="button" onclick="window.GLYDE_OPEN_DOWNLOADS && window.GLYDE_OPEN_DOWNLOADS()">All Installers</button>`}
       </div>
       <div class="p-hero-img" data-scrub="hero">

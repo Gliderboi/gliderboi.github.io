@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PaperDesk</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- SF-Symbol-style icon sprite -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 8V4.5A1.5 1.5 0 0 1 8.5 3h7A1.5 1.5 0 0 1 17 4.5V8"/><rect x="3" y="8" width="18" height="9" rx="2.5"/><rect x="7" y="13.5" width="10" height="7.5" rx="1.2" fill="var(--fill-bg)"/><circle cx="17.5" cy="11" r=".6" fill="currentColor"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7.5A1.5 1.5 0 0 0 6 4.5v15A1.5 1.5 0 0 0 7.5 21h9a1.5 1.5 0 0 0 1.5-1.5V7z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 15h6M9 18h4"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m3.5 17 5-4.5 4 3.5 3-2.5 5 4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/></symbol>
+    <symbol id="i-portrait" viewBox="0 0 24 24"><rect x="6.5" y="3.5" width="11" height="17" rx="1.8"/></symbol>
+    <symbol id="i-landscape" viewBox="0 0 24 24"><rect x="3.5" y="6.5" width="17" height="11" rx="1.8"/></symbol>
+    <symbol id="i-auto" viewBox="0 0 24 24"><rect x="4" y="3.5" width="9" height="13" rx="1.5"/><rect x="9" y="11" width="11" height="9" rx="1.5" fill="var(--fill-bg)"/></symbol>
+    <symbol id="i-color" viewBox="0 0 24 24"><circle cx="9" cy="9.5" r="5"/><circle cx="15" cy="9.5" r="5"/><circle cx="12" cy="14.5" r="5"/></symbol>
+    <symbol id="i-mono" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></symbol>
+    <symbol id="i-duplex" viewBox="0 0 24 24"><rect x="4" y="6" width="11" height="14" rx="1.6"/><path d="M8 6V4.8A.8.8 0 0 1 8.8 4H19a1 1 0 0 1 1 1v12.2a.8.8 0 0 1-.8.8H15"/></symbol>
+    <symbol id="i-flip" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3"/><path d="M18.5 3v4h-4"/><path d="M20 12a8 8 0 0 1-14 5.3"/><path d="M5.5 21v-4h4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-grid1" viewBox="0 0 24 24"><rect x="6" y="3.5" width="12" height="17" rx="1.6"/></symbol>
+    <symbol id="i-grid2" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="1.6"/><path d="M12 6v12"/></symbol>
+    <symbol id="i-grid4" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="1.6"/><path d="M12 3.5v17M5 12h14"/></symbol>
+    <symbol id="i-fit" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></symbol>
+    <symbol id="i-fill" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M8 4.5v15M16 4.5v15" opacity=".45"/><path d="M3.5 4.5l17 15M20.5 4.5l-17 15" opacity="0"/><rect x="5.5" y="6.5" width="13" height="11" rx="1" fill="currentColor" opacity=".25" stroke="none"/></symbol>
+    <symbol id="i-tray" viewBox="0 0 24 24"><path d="M3.5 13.5 6 5.5A1.5 1.5 0 0 1 7.4 4.5h9.2A1.5 1.5 0 0 1 18 5.5l2.5 8"/><path d="M3.5 13.5V18A1.5 1.5 0 0 0 5 19.5h14a1.5 1.5 0 0 0 1.5-1.5v-4.5h-5a3.5 3.5 0 0 1-7 0z"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path d="M10.3 4.5 2.9 17.5A2 2 0 0 0 4.6 20.5h14.8a2 2 0 0 0 1.7-3L13.7 4.5a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4.5M12 17v.2"/></symbol>
+  </defs>
+</svg>
+
+<div id="app">
+  <!-- Title bar -->
+  <header class="titlebar">
+    <div class="traffic">
+      <button class="tl close" data-win="close" title="Close"><svg viewBox="0 0 10 10"><path d="M3 3l4 4M7 3 3 7"/></svg></button>
+      <button class="tl min" data-win="min" title="Minimize"><svg viewBox="0 0 10 10"><path d="M2.5 5h5"/></svg></button>
+      <button class="tl max" data-win="max" title="Zoom"><svg viewBox="0 0 10 10"><path d="M3 3h3.2L3 6.2zM7 7H3.8L7 3.8z" fill="currentColor" stroke="none"/></svg></button>
+    </div>
+    <div class="title"><img src="build/icon.png" class="app-icon" alt=""> PaperDesk</div>
+    <div class="tb-right" id="summary">No documents</div>
+  </header>
+
+  <!-- Sidebar: documents -->
+  <aside class="sidebar">
+    <div class="sb-head">
+      <span>Documents</span>
+      <button class="icon-btn" id="clearAll" title="Remove all"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <div id="docList" class="doc-list"></div>
+    <button class="add-btn" id="addBtn"><svg class="ic"><use href="#i-plus"/></svg> Add PDFs or Photos</button>
+    <input type="file" id="fileInput" multiple accept=".pdf,application/pdf,image/*" hidden>
+  </aside>
+
+  <!-- Center: preview -->
+  <main class="stage" id="stage">
+    <div class="empty" id="empty">
+      <div class="empty-art">
+        <div class="paper p1"><svg class="ic"><use href="#i-photo"/></svg></div>
+        <div class="paper p2"><svg class="ic"><use href="#i-doc"/></svg></div>
+      </div>
+      <h1>Drop files to print</h1>
+      <p>PDFs and photos (JPG, PNG, WebP, GIF, BMP). Drag them anywhere in this window.</p>
+      <button class="btn-secondary" id="browseBtn">Choose Files…</button>
+    </div>
+    <div class="preview" id="preview" hidden>
+      <div class="preview-head">
+        <span id="previewTitle">Preview</span>
+        <span class="muted" id="previewSub"></span>
+        <div class="seg icons view-seg" data-key="view">
+          <button data-v="single" title="Large preview"><svg class="ic"><use href="#i-portrait"/></svg></button>
+          <button data-v="grid" title="All sheets"><svg class="ic"><use href="#i-grid4"/></svg></button>
+        </div>
+      </div>
+      <div class="sheets" id="sheets"></div>
+      <div class="single" id="single" hidden>
+        <div class="single-area" id="singleArea"></div>
+        <div class="nav">
+          <button class="nav-btn" id="prevSheet" title="Previous sheet (←)"><svg class="ic"><path d="M14.5 6 8.5 12l6 6"/></svg></button>
+          <span id="sheetPos">Sheet 1 of 1</span>
+          <button class="nav-btn" id="nextSheet" title="Next sheet (→)"><svg class="ic"><path d="m9.5 6 6 6-6 6"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Inspector -->
+  <aside class="inspector">
+    <div class="insp-scroll">
+
+      <section class="group">
+        <div class="row printer-row">
+          <svg class="ic lead"><use href="#i-printer"/></svg>
+          <div class="grow">
+            <select id="printerSelect" class="popup"></select>
+            <div class="sub" id="printerStatus">Looking for printers…</div>
+          </div>
+          <button class="icon-btn" id="refreshPrinters" title="Refresh printers"><svg class="ic"><use href="#i-refresh"/></svg></button>
+        </div>
+      </section>
+
+      <section class="group">
+        <div class="row">
+          <label>Copies</label>
+          <div class="stepper">
+            <button data-step="-1">−</button><input id="copies" type="number" min="1" max="999" value="1"><button data-step="1">+</button>
+          </div>
+        </div>
+        <div class="row col">
+          <div class="row-inner"><label>Pages</label>
+            <div class="seg" data-key="range"><button data-v="all">All</button><button data-v="custom">Range</button></div>
+          </div>
+          <input id="rangeText" class="text" placeholder="e.g. 1-5, 8, 11-" hidden>
+        </div>
+      </section>
+
+      <section class="group">
+        <div class="group-title"><svg class="ic"><use href="#i-duplex"/></svg> Two-Sided</div>
+        <div class="seg full" data-key="duplex">
+          <button data-v="off">Off</button><button data-v="auto">Printer</button><button data-v="manual">Manual</button>
+        </div>
+        <p class="hint" id="duplexHint"></p>
+        <div class="manual-opts" id="manualOpts">
+          <div class="row"><label>Reverse back-side order</label><label class="switch"><input type="checkbox" data-key="reverseBacks"><span></span></label></div>
+          <div class="row"><label>Rotate back sides 180°</label><label class="switch"><input type="checkbox" data-key="rotateBacks"><span></span></label></div>
+        </div>
+        <div class="auto-opts" id="autoOpts">
+          <div class="row"><label>Flip on</label>
+            <div class="seg" data-key="flip"><button data-v="auto">Auto</button><button data-v="long">Long</button><button data-v="short">Short</button></div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="row">
+          <div class="label-ic"><svg class="ic"><use href="#i-book"/></svg><div><label>Booklet</label><div class="sub">Fold in half — pages land in order</div></div></div>
+          <label class="switch"><input type="checkbox" data-key="booklet"><span></span></label>
+        </div>
+      </section>
+
+      <section class="group">
+        <div class="group-title">Paper</div>
+        <div class="row"><label>Size</label>
+          <select id="paper" class="popup small">
+            <option value="A4">A4</option><option value="Letter">US Letter</option><option value="Legal">US Legal</option>
+            <option value="A3">A3</option><option value="A5">A5</option><option value="Tabloid">Tabloid</option>
+            <option value="4x6">Photo 4×6 in</option><option value="5x7">Photo 5×7 in</option>
+          </select>
+        </div>
+        <div class="row"><label>Orientation</label>
+          <div class="seg icons" data-key="orientation">
+            <button data-v="auto" title="Automatic"><svg class="ic"><use href="#i-auto"/></svg></button>
+            <button data-v="portrait" title="Portrait"><svg class="ic"><use href="#i-portrait"/></svg></button>
+            <button data-v="landscape" title="Landscape"><svg class="ic"><use href="#i-landscape"/></svg></button>
+          </div>
+        </div>
+        <div class="row"><label>Color</label>
+          <div class="seg icons" data-key="color">
+            <button data-v="color" title="Color"><svg class="ic"><use href="#i-color"/></svg></button>
+            <button data-v="mono" title="Black &amp; White"><svg class="ic"><use href="#i-mono"/></svg></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="group">
+        <div class="group-title">Layout</div>
+        <div class="row"><label>Pages per sheet</label>
+          <div class="seg icons" data-key="perSheet">
+            <button data-v="1" title="1 per sheet"><svg class="ic"><use href="#i-grid1"/></svg></button>
+            <button data-v="2" title="2 per sheet"><svg class="ic"><use href="#i-grid2"/></svg></button>
+            <button data-v="4" title="4 per sheet"><svg class="ic"><use href="#i-grid4"/></svg></button>
+          </div>
+        </div>
+        <div class="row">
+          <div class="label-ic"><svg class="ic" style="color:var(--accent)"><use href="#i-fit"/></svg><div><label>Trim white borders</label><div class="sub">Crops empty margins in the PDF and enlarges the text to fill the page</div></div></div>
+          <label class="switch"><input type="checkbox" data-key="trim"><span></span></label>
+        </div>
+        <div class="row" id="hfRow"><label>Skip headers &amp; footers</label><label class="switch"><input type="checkbox" data-key="skipHF"><span></span></label></div>
+        <div class="row"><label>Scaling</label>
+          <div class="seg" data-key="fit"><button data-v="contain" title="Keep exact shape (may leave white strips)">Fit</button><button data-v="max" title="Fill the whole sheet (up to 10% stretch)">Max</button><button data-v="cover" title="Fill by cutting off edges">Crop</button></div>
+        </div>
+        <div class="row"><label>Margin</label>
+          <div class="seg" data-key="margin"><button data-v="0">None</button><button data-v="3">Thin</button><button data-v="8">Normal</button></div>
+        </div>
+        <div class="row"><label>Auto-rotate pages</label><label class="switch"><input type="checkbox" data-key="autoRotate"><span></span></label></div>
+      </section>
+
+      <section class="group">
+        <div class="group-title">Quality</div>
+        <div class="seg full" data-key="quality">
+          <button data-v="150">Draft</button><button data-v="220">Standard</button><button data-v="300">Best</button>
+        </div>
+        <div class="row"><label>Collate copies</label><label class="switch"><input type="checkbox" data-key="collate"><span></span></label></div>
+      </section>
+    </div>
+
+    <div class="print-bar">
+      <div class="print-info" id="printInfo">—</div>
+      <button class="btn-primary" id="printBtn" disabled><svg class="ic"><use href="#i-printer"/></svg> Print</button>
+    </div>
+  </aside>
+</div>
+
+<!-- Drag overlay -->
+<div class="drop-overlay" id="dropOverlay"><div class="drop-card"><svg class="ic big"><use href="#i-tray"/></svg><div>Drop to add</div></div></div>
+
+<!-- Progress sheet -->
+<div class="modal" id="progressModal" hidden>
+  <div class="sheet">
+    <div class="spinner"></div>
+    <h2 id="progTitle">Preparing…</h2>
+    <p id="progText"></p>
+    <div class="bar"><div id="progBar"></div></div>
+  </div>
+</div>
+
+<!-- Flip sheet (manual duplex) -->
+<div class="modal" id="flipModal" hidden>
+  <div class="sheet wide">
+    <div class="flip-art">
+      <div class="stack"><div class="pg"></div><div class="pg"></div><div class="pg front"><span>1</span></div></div>
+      <svg class="ic arrow"><use href="#i-flip"/></svg>
+      <div class="stack flipped"><div class="pg"></div><div class="pg"></div><div class="pg back"><span>2</span></div></div>
+    </div>
+    <h2>Front sides are done</h2>
+    <p id="flipText">Wait for the printer to finish. Take the printed stack out <b>without changing its order</b>, flip it over and put it back in the paper tray.</p>
+    <p class="hint left">First time with this printer? Draw a small arrow on the top sheet to learn how it feeds. If backs come out in the wrong order, turn on <b>Reverse back-side order</b>; if they are upside-down, turn on <b>Rotate back sides 180°</b>.</p>
+    <div class="actions">
+      <button class="btn-secondary" id="flipCancel">Cancel</button>
+      <button class="btn-primary" id="flipOk"><svg class="ic"><use href="#i-flip"/></svg> Print Back Sides</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module" src="renderer.js"></script>
+</body>
+</html>
+
