@@ -1,6 +1,6 @@
 {
     "schemaVersion":  1,
-    "generatedAt":  "2026-12-15T16:24:56.5517317Z",
+    "generatedAt":  "2026-12-15T16:37:24.4665538Z",
     "releaseBase":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download",
     "apps":  {
                  "dex-bridge":  {
@@ -8,8 +8,8 @@
                                     "version":  "1.0.0",
                                     "file":  "DeXBridgePro-Setup.msi",
                                     "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/DeXBridgePro-Setup.msi",
-                                    "sizeBytes":  84824684,
-                                    "sha256":  "8ec45d477d3dc9a19866b184480f9c0bc72b43e2e632bb98e419bb50118b7474",
+                                    "sizeBytes":  85119346,
+                                    "sha256":  "9324364326b5f70844d3b3901b50da35930e14879728d97e753f9619d3bad85c",
                                     "notes":  "Initial standalone MSI release."
                                 },
                  "glyde-reader":  {
@@ -17,8 +17,8 @@
                                       "version":  "1.6.0",
                                       "file":  "GlydeReader-Setup.msi",
                                       "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/GlydeReader-Setup.msi",
-                                      "sizeBytes":  160944128,
-                                      "sha256":  "bdd0752e7aefc5fa90bcb216aabf5ea3bf52523acd77bfe17793cc16e35e5189",
+                                      "sizeBytes":  161247232,
+                                      "sha256":  "93b5aeafcae1f508aa24777da9e7df66e39d505f7025b29de379db3dfda36c20",
                                       "notes":  "Rebranded from Glass Reader to Glyde Reader."
                                   },
                  "glyde-eq":  {
@@ -26,8 +26,8 @@
                                   "version":  "1.0.0",
                                   "file":  "GlydeEQ-Setup.msi",
                                   "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/GlydeEQ-Setup.msi",
-                                  "sizeBytes":  118784,
-                                  "sha256":  "68d144773c2b7ae140efd0f5bf495351aa283db2751d674e68a72fc32fe41686",
+                                  "sizeBytes":  421888,
+                                  "sha256":  "b1fde631d26e89863945174ae2cee5999c0d0fbaf9c74e5f50d2e0a59b6a1208",
                                   "notes":  "Rebranded from GlassEQ to Glyde EQ."
                               },
                  "office-apps":  {
@@ -35,8 +35,8 @@
                                      "version":  "1.0.0",
                                      "file":  "OfficeApps-Setup.msi",
                                      "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/OfficeApps-Setup.msi",
-                                     "sizeBytes":  1384448,
-                                     "sha256":  "28afa9eb8ccc3aa89e1bee9c59c8aa00f4b9329359f501400aedaaf786013f59",
+                                     "sizeBytes":  1687552,
+                                     "sha256":  "37b647b2612a1bdd6eec32ad4b3cd1ac199c345757d54543be50f2f56d04a0ee",
                                      "notes":  "Write, Cells, and Slides native suite."
                                  },
                  "paperdesk":  {
@@ -44,8 +44,8 @@
                                    "version":  "1.0.0",
                                    "file":  "PaperDesk-Setup.msi",
                                    "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/PaperDesk-Setup.msi",
-                                   "sizeBytes":  106401792,
-                                   "sha256":  "a1c46eff4512d92859753b9e8393817fafd07f25202855fc1a636e21b2e1403e",
+                                   "sizeBytes":  106704896,
+                                   "sha256":  "61b1b7e835446f07fae6ea588b7872b51f0c3b0541cab51562382dddd9e3ed64",
                                    "notes":  "Guided manual duplex and booklet printing."
                                },
                  "rockerz":  {
@@ -53,8 +53,8 @@
                                  "version":  "1.0.0",
                                  "file":  "Rockerz-Setup.msi",
                                  "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/Rockerz-Setup.msi",
-                                 "sizeBytes":  663552,
-                                 "sha256":  "1c0c28857553777c88a8c74a708f0c6c3dbac213a14af188028c35a2497844b8",
+                                 "sizeBytes":  962560,
+                                 "sha256":  "11ac8c67ac2e29a6baa0e46be8e962b892640cc70c2884283217efc428a7b001",
                                  "notes":  "Audio companion and sound profile control."
                              },
                  "spacelight":  {
@@ -62,8 +62,8 @@
                                     "version":  "1.0.0",
                                     "file":  "Spacelight-Setup.msi",
                                     "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/Spacelight-Setup.msi",
-                                    "sizeBytes":  824123392,
-                                    "sha256":  "21955e51cdf2e2880570ec3b41b453610e4f3253b8658f36c55d7ce8e544a352",
+                                    "sizeBytes":  824422400,
+                                    "sha256":  "7bb7dee8adca911c62899ea3d5546f45edbb95becc0420e3087e020c25ebe2fb",
                                     "notes":  "Spatial media theater release."
                                 },
                  "safari":  {
@@ -71,8 +71,8 @@
                                 "version":  "1.0.0",
                                 "file":  "Safari-Setup.msi",
                                 "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/Safari-Setup.msi",
-                                "sizeBytes":  6258688,
-                                "sha256":  "3d13450ca4eaa7431d0215fae1ac4936b9d9201b82097d56f7212703d61aab54",
+                                "sizeBytes":  6557696,
+                                "sha256":  "565b858ed60349dbb8cfa13c872ad9abe629a48a624625ae2d281a0b672a7bca",
                                 "notes":  ".NET 10 WebView2 browser release."
                             },
                  "windows-playtool":  {
@@ -80,8 +80,8 @@
                                           "version":  "1.0.0",
                                           "file":  "WindowsPlayTool-Setup.msi",
                                           "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/WindowsPlayTool-Setup.msi",
-                                          "sizeBytes":  256590184,
-                                          "sha256":  "62ca18ed21d4f1bca03a6e3537c8c516fd585fdd3bd08dab650db7912e0dcc1b",
+                                          "sizeBytes":  256887174,
+                                          "sha256":  "2cb1d6291ff963428fc3b5e2501ef5ed451044a7112577ee21131cd7f72145c0",
                                           "notes":  "Search, Space-to-preview, Drop, and Unfold Blur."
                                       },
                  "glyde-ai":  {
@@ -89,8 +89,8 @@
                                   "version":  "1.0.0",
                                   "file":  "GlydeAI-Setup.msi",
                                   "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/GlydeAI-Setup.msi",
-                                  "sizeBytes":  227488488,
-                                  "sha256":  "d4aa87b3b09b38d07b389a83af317195813d857fddb0d9b824e71be9209e37f3",
+                                  "sizeBytes":  227789881,
+                                  "sha256":  "e35d4b5b14956a0fe3f7ffedaa35a851a7a4af1ab092766ec519e545ab437381",
                                   "notes":  "Conversational Windows assistant (Alt + Space)."
                               },
                  "drop":  {
@@ -98,8 +98,8 @@
                               "version":  "1.0.0",
                               "file":  "Drop-Setup.msi",
                               "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/Drop-Setup.msi",
-                              "sizeBytes":  94208,
-                              "sha256":  "4dc4941ce71103cc63450c4cf3b8f8023e5fa442b81e7f34863dcaab40cbe4d7",
+                              "sizeBytes":  393216,
+                              "sha256":  "5c5094363ca06f2419f16ef788317545aedbefee15948d1ca97638047cc282cc",
                               "notes":  "Direct local Wi-Fi file drop."
                           },
                  "search":  {
@@ -107,8 +107,8 @@
                                 "version":  "1.0.0",
                                 "file":  "Search-Setup.msi",
                                 "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/Search-Setup.msi",
-                                "sizeBytes":  73728,
-                                "sha256":  "c8aa14b2be8f7b5a73015e57cb455fe984cf3240f1671d1f4cfaf95597226285",
+                                "sizeBytes":  372736,
+                                "sha256":  "52abe2bcf9967529c1d8fabdbd6ccfe8c585ac4e6517e48dc5d96f860f27b205",
                                 "notes":  "Spotlight-fast launcher (Ctrl + Space)."
                             }
              }
