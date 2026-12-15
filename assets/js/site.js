@@ -414,14 +414,7 @@
       const url = pendingUrl;
       close();
       if (url) {
-        const a = document.createElement('a');
-        a.href = url;
-        a.setAttribute('download', '');
-        a.dataset.glydeBypass = '1';
-        a.rel = 'noopener';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
+        window.location.assign(url);
       }
     });
 

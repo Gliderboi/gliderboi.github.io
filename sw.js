@@ -1,5 +1,5 @@
 // Lightweight cross-platform build guide & status note
-const CROSS_PLATFORM_CACHE = 'glyde-shell-v1';
+const CROSS_PLATFORM_CACHE = 'glyde-shell-v2';
 const SHELL_FILES = ['./', './index.html', './assets/css/site.css', './assets/js/products.js', './assets/js/site.js'];
 
 self.addEventListener('install', (e) => {

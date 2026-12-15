@@ -209,7 +209,7 @@ for (const p of products) {
 
   <script>window.GLYDE_BASE = '../';</script>
   <script src="../assets/js/products.js"></script>
-  <script src="../assets/js/site.js"></script>
+  <script src="../assets/js/site.js?v=2"></script>
 </body>
 </html>
 `;
