@@ -112,6 +112,22 @@ const demos = {
     </div>`
 };
 
+const winIcon = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.4v7.1H3V5.5zm8.6-1.3L21 2.8v8.7h-9.4V4.2zM3 12.6h7.5v7.1L3 18.6v-6zm8.6 0H21v8.7l-9.4-1.4v-7.3z"/></svg>`;
+const androidIcon = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.2 8.2 5.7 5.7a.5.5 0 1 1 .9-.5l1.6 2.6a7.7 7.7 0 0 1 7.6 0l1.6-2.6a.5.5 0 1 1 .9.5l-1.5 2.5A6.9 6.9 0 0 1 19 13v.5H5V13a6.9 6.9 0 0 1 2.2-4.8zM9 11a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8zm6 0a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8zM5 14.5h14V19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-4.5z"/></svg>`;
+const linuxIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>`;
+
+function renderOsPills(p) {
+  const baseRel = 'https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download';
+  const winPill = `<a class="os-pill primary" href="${baseRel}/${p.msi}" download>${winIcon}<span>Windows</span><small>.msi</small></a>`;
+  const androidPill = p.apk
+    ? `<a class="os-pill android" href="${baseRel}/${p.apk}" download>${androidIcon}<span>Android</span><small>.apk</small></a>`
+    : (p.crossPlatform ? `<a class="os-pill soon" href="https://github.com/Gliderboi/gliderboi.github.io/blob/main/CROSS_PLATFORM.md">${androidIcon}<span>Android</span><small>Soon</small></a>` : '');
+  const linuxPill = p.appimage
+    ? `<a class="os-pill linux" href="${baseRel}/${p.appimage}" download>${linuxIcon}<span>Linux</span><small>.AppImage</small></a>`
+    : (p.crossPlatform ? `<a class="os-pill soon" href="https://github.com/Gliderboi/gliderboi.github.io/blob/main/CROSS_PLATFORM.md">${linuxIcon}<span>Linux</span><small>Soon</small></a>` : '');
+  return `<div class="os-pills">${winPill}${androidPill}${linuxPill}</div>`;
+}
+
 for (const p of products) {
   const isDark = p.theme === 'dark';
   const html = `<!DOCTYPE html>
@@ -144,15 +160,7 @@ for (const p of products) {
       <div class="p-hero-badge">${p.badge} &middot; v${p.version}</div>
       <h1>${p.name}</h1>
       <p>${p.description}</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/${p.msi}" download>Download for Windows (.msi)</a>
-        ${p.apk ? `
-        <a class="btn ${isDark ? 'btn-outline-light' : 'btn-outline-dark'}" href="https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/${p.apk}" download>Android (.apk)</a>
-        <a class="btn ${isDark ? 'btn-outline-light' : 'btn-outline-dark'}" href="https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/${p.appimage}" download>Linux (.AppImage)</a>
-        ` : p.crossPlatform ? `
-        <a class="btn ${isDark ? 'btn-outline-light' : 'btn-outline-dark'}" href="https://github.com/Gliderboi/gliderboi.github.io/blob/main/CROSS_PLATFORM.md">Android &amp; Linux Roadmap</a>
-        ` : `<button class="btn ${isDark ? 'btn-outline-light' : 'btn-outline-dark'}" type="button" onclick="window.GLYDE_OPEN_DOWNLOADS && window.GLYDE_OPEN_DOWNLOADS()">All Installers</button>`}
-      </div>
+      ${renderOsPills(p)}
       <div class="p-hero-img" data-scrub="hero">
         <img src="../${p.image}" alt="${p.name}" />
       </div>
@@ -189,7 +197,7 @@ for (const p of products) {
         <div class="spec-row"><span>Setup File</span><span><code>${p.msi}</code></span></div>
       </div>
       <div style="text-align:center;margin-top:44px">
-        <a class="btn btn-primary" href="https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/${p.msi}" download>Download ${p.name} (${p.size})</a>
+        ${renderOsPills(p)}
         <p style="margin:14px auto 0;max-width:520px;font-size:12px;opacity:0.62">Unsigned preview build: if Windows SmartScreen appears, click <strong>More info &rarr; Run anyway</strong>. <a href="../updates/manifest.json" style="color:#0071e3">SHA-256 manifest</a>.</p>
       </div>
     </section>

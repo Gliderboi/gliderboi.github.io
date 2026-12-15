@@ -452,6 +452,91 @@ body.theme-dark .lnav {
 
 .btn-sm { padding: 7px 16px; font-size: 12px; }
 
+/* 3-OS Platform Download Pills */
+.os-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.os-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  border: 1px solid var(--border-light);
+  background: #fff;
+  color: var(--ink-dark);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+  transition: transform 0.25s var(--ease-apple), box-shadow 0.25s var(--ease-apple), background 0.2s;
+}
+
+.os-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.11);
+}
+
+.os-pill svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.os-pill small {
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.72;
+}
+
+.os-pill.primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+  box-shadow: 0 8px 24px rgba(0, 113, 227, 0.3);
+}
+.os-pill.primary:hover { background: var(--accent-hover); }
+
+.os-pill.android {
+  background: #142a1b;
+  color: #7ee787;
+  border-color: rgba(61, 220, 132, 0.35);
+}
+body:not(.theme-dark) .os-pill.android {
+  background: #edfbf2;
+  color: #137333;
+  border-color: rgba(19, 115, 51, 0.25);
+}
+
+.os-pill.linux {
+  background: #231e16;
+  color: #f6c453;
+  border-color: rgba(246, 196, 83, 0.35);
+}
+body:not(.theme-dark) .os-pill.linux {
+  background: #fff8e6;
+  color: #8a5a00;
+  border-color: rgba(138, 90, 0, 0.22);
+}
+
+body.theme-dark .os-pill:not(.primary):not(.android):not(.linux) {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f5f5f7;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.os-pill.soon {
+  opacity: 0.5;
+  cursor: default;
+  box-shadow: none;
+}
+.os-pill.soon:hover { transform: none; box-shadow: none; }
+
 .link-arrow {
   display: inline-flex;
   align-items: center;
