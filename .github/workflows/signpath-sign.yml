@@ -1,0 +1,75 @@
+# SignPath Foundation code-signing workflow (ready to run once approved at https://signpath.org/apply/).
+# Add these repository secrets in GitHub -> Settings -> Secrets and variables -> Actions:
+#   SIGNPATH_API_TOKEN     (issued by SignPath after approval)
+#   SIGNPATH_ORG_ID        (your SignPath Organization ID)
+#   SIGNPATH_PROJECT_SLUG  (your SignPath Project Slug, e.g. glyde-software)
+
+name: Sign Windows Release (SignPath)
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'GitHub Release tag containing .msi files to sign'
+        required: true
+        default: 'v1.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  submit-to-signpath:
+    runs-on: windows-latest
+    steps:
+      - name: Check required SignPath secrets
+        id: check
+        env:
+          TOKEN: ${{ secrets.SIGNPATH_API_TOKEN }}
+          ORG: ${{ secrets.SIGNPATH_ORG_ID }}
+          PROJ: ${{ secrets.SIGNPATH_PROJECT_SLUG }}
+        run: |
+          if (-not $env:TOKEN -or -not $env:ORG -or -not $env:PROJ) {
+            Write-Host "SignPath secrets not configured yet. Apply at https://signpath.org/apply/ first."
+            "ready=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          } else {
+            "ready=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          }
+
+      - name: Download release MSI assets
+        if: steps.check.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          New-Item -ItemType Directory -Force -Path unsigned | Out-Null
+          gh release download "${{ github.event.inputs.release_tag }}" -p "*.msi" -D unsigned
+
+      - name: Zip unsigned MSIs
+        if: steps.check.outputs.ready == 'true'
+        run: Compress-Archive -Path "unsigned\*.msi" -DestinationPath "unsigned-msis.zip" -Force
+
+      - name: Upload unsigned artifact for SignPath
+        if: steps.check.outputs.ready == 'true'
+        id: upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-msis
+          path: unsigned-msis.zip
+
+      - name: Submit signing request to SignPath
+        if: steps.check.outputs.ready == 'true'
+        uses: signpath/github-action-submit-signing-request@v1
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ secrets.SIGNPATH_ORG_ID }}
+          project-slug: ${{ secrets.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: release-signing
+          github-artifact-id: ${{ steps.upload.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: signed
+
+      - name: Upload signed MSIs back to GitHub Release
+        if: steps.check.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "${{ github.event.inputs.release_tag }}" signed\*.msi --clobber
