@@ -281,5 +281,34 @@ window.GLYDE_PRODUCTS = [
       ['Featherweight footprint', 'Standalone 70 KB installer designed for zero lag on every keypress.']
     ],
     specs: [['Platform', 'Windows 10 / 11 (x64)'], ['Installer', 'Standalone MSI (per-user)'], ['Version', '1.0.0'], ['Download Size', '0.07 MB']]
+  },
+  {
+    id: 'app-store',
+    name: 'App Store',
+    short: 'App Store',
+    category: 'Connectivity',
+    tagline: 'Android apps & games, reimagined for PC.',
+    description: 'A frosted-glass desktop store for Android apps and games optimized for Windows and Linux—with animated previews, live Google Cloud Sync, Remote Install, DPAPI encryption, and Windows Hello verification.',
+    version: '1.0.0',
+    size: '115.3 MB',
+    msi: 'AppStore-Windows-x64.zip',
+    image: 'assets/images/app-store-hero.jpg',
+    theme: 'dark',
+    accent: '#0a84ff',
+    badge: 'Windows + Linux',
+    crossPlatform: true,
+    appimage: 'AppStore-Linux-x86_64.AppImage',
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 5.5 19"/><path d="M12 4 18.5 19"/><path d="M4.5 15h15"/></svg>`,
+    features: [
+      ['Curated for PC', '28+ Android apps and games tuned for keyboard, mouse, and gamepads via Google Play Games PC, Native builds, and WSA.'],
+      ['Google Sync & Remote Install', 'Sign in with Google to sync Installed, Saved, Reviews, and Top Visited live via Cloud Firestore—and queue remote downloads from your phone.'],
+      ['Windows Hello & DPAPI Vault', 'Biometric install protection with native Windows Hello, SHA-256 install audit logging, strict CSP, and HTTPS-only link enforcement.']
+    ],
+    specs: [
+      ['Platforms', 'Windows 10 / 11 (x64) · Linux AppImage'],
+      ['Cloud Backend', 'Firebase Auth + Firestore (Free Spark)'],
+      ['Security', 'Windows Hello · DPAPI · SHA-256 Audit'],
+      ['Web Companion', 'app-store-a02c1.web.app']
+    ]
   }
 ];
