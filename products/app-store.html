@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>App Store — Glyde Software</title>
+  <meta name="description" content="A frosted-glass desktop store for Android apps and games optimized for Windows and Linux—with animated previews, live Google Cloud Sync, Remote Install, DPAPI encryption, and Windows Hello verification." />
+  <link rel="stylesheet" href="../assets/css/site.css" />
+</head>
+<body class="theme-dark">
+  <div id="gnavMount"></div>
+
+  <nav class="lnav">
+    <div class="lnav-inner">
+      <span class="lnav-title">App Store</span>
+      <div class="lnav-links">
+        <a href="#overview">Overview</a>
+        <a href="#features">Features</a>
+        <a href="#demo">Demo</a>
+        <a href="#specs">Specs</a>
+        <a class="btn btn-primary btn-sm" href="https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/AppStore-Windows-x64.zip" download>Download .msi</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="overview">
+    <section class="p-hero">
+      <div class="p-hero-badge">Windows + Linux &middot; v1.0.0</div>
+      <h1>App Store</h1>
+      <p>A frosted-glass desktop store for Android apps and games optimized for Windows and Linux—with animated previews, live Google Cloud Sync, Remote Install, DPAPI encryption, and Windows Hello verification.</p>
+      <div class="os-pills"><a class="os-pill primary" href="https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/AppStore-Windows-x64.zip" download><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.4v7.1H3V5.5zm8.6-1.3L21 2.8v8.7h-9.4V4.2zM3 12.6h7.5v7.1L3 18.6v-6zm8.6 0H21v8.7l-9.4-1.4v-7.3z"/></svg><span>Windows</span><small>.msi</small></a><a class="os-pill soon" href="https://github.com/Gliderboi/gliderboi.github.io/blob/main/CROSS_PLATFORM.md"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.2 8.2 5.7 5.7a.5.5 0 1 1 .9-.5l1.6 2.6a7.7 7.7 0 0 1 7.6 0l1.6-2.6a.5.5 0 1 1 .9.5l-1.5 2.5A6.9 6.9 0 0 1 19 13v.5H5V13a6.9 6.9 0 0 1 2.2-4.8zM9 11a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8zm6 0a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8zM5 14.5h14V19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-4.5z"/></svg><span>Android</span><small>Soon</small></a><a class="os-pill linux" href="https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/AppStore-Linux-x86_64.AppImage" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg><span>Linux</span><small>.AppImage</small></a></div>
+      <div class="p-hero-img" data-scrub="hero">
+        <img src="../assets/images/app-store-hero.jpg" alt="App Store" />
+      </div>
+    </section>
+
+    <section class="p-section reveal" id="features">
+      <h2>Built for how you work.</h2>
+      <p class="sub">Android apps & games, reimagined for PC.</p>
+      <div class="feat-grid">
+        
+          <article class="feat-card">
+            <h3>Curated for PC</h3>
+            <p>28+ Android apps and games tuned for keyboard, mouse, and gamepads via Google Play Games PC, Native builds, and WSA.</p>
+          </article>
+        
+          <article class="feat-card">
+            <h3>Google Sync & Remote Install</h3>
+            <p>Sign in with Google to sync Installed, Saved, Reviews, and Top Visited live via Cloud Firestore—and queue remote downloads from your phone.</p>
+          </article>
+        
+          <article class="feat-card">
+            <h3>Windows Hello & DPAPI Vault</h3>
+            <p>Biometric install protection with native Windows Hello, SHA-256 install audit logging, strict CSP, and HTTPS-only link enforcement.</p>
+          </article>
+        
+      </div>
+    </section>
+
+    <section class="p-section reveal" id="demo">
+      <h2>Interactive preview.</h2>
+      <p class="sub">Try a live mockup of App Store right in your browser before installing.</p>
+      <div class="demo-shell">
+        <div class="window-dots"><i></i><i></i><i></i></div>
+        
+    <div id="appStoreDemoBox" style="border-radius:16px;padding:24px;background:rgba(10,132,255,0.1);border:1px solid rgba(10,132,255,0.28);min-height:130px">
+      <strong style="font-size:18px">Discover &middot; Animated Hero Reel</strong>
+      <p style="margin:8px 0 0;opacity:0.8">Real 512px icons, screenshots, homepage widgets, and PC-ready Android apps tuned for keyboard, mouse, and gamepads.</p>
+    </div>
+    <div class="demo-controls">
+      <button class="pill-btn active" data-swap-target="appStoreDemoBox" data-swap-html="<strong style='font-size:18px'>Discover &middot; Animated Hero Reel</strong><p style='margin:8px 0 0;opacity:0.8'>Real 512px icons, screenshots, homepage widgets, and PC-ready Android apps tuned for keyboard, mouse, and gamepads.</p>">Discover</button>
+      <button class="pill-btn" data-swap-target="appStoreDemoBox" data-swap-html="<strong style='font-size:18px'>Remote Install &middot; Google Sync</strong><p style='margin:8px 0 0;opacity:0.8'>Queue downloads from app-store-a02c1.web.app on your phone and watch your PC pick them up in real time.</p>">Remote Sync</button>
+      <button class="pill-btn" data-swap-target="appStoreDemoBox" data-swap-html="<strong style='font-size:18px'>Windows Hello &middot; DPAPI Vault</strong><p style='margin:8px 0 0;opacity:0.8'>Every install is protected by Face, Fingerprint, or PIN and logged with a SHA-256 hash inside an encrypted local vault.</p>">Security</button>
+    </div>
+      </div>
+    </section>
+
+    <section class="p-section reveal" id="specs">
+      <h2>Technical specifications.</h2>
+      <p class="sub">Standalone per-user Windows Installer with Desktop &amp; Start Menu shortcuts.</p>
+      <div class="specs-table">
+        <div class="spec-row"><span>Platforms</span><span>Windows 10 / 11 (x64) · Linux AppImage</span></div><div class="spec-row"><span>Cloud Backend</span><span>Firebase Auth + Firestore (Free Spark)</span></div><div class="spec-row"><span>Security</span><span>Windows Hello · DPAPI · SHA-256 Audit</span></div><div class="spec-row"><span>Web Companion</span><span>app-store-a02c1.web.app</span></div>
+        <div class="spec-row"><span>Other Platforms</span><span>Android (.apk) &amp; Linux (.AppImage) &mdash; <a href="https://github.com/Gliderboi/gliderboi.github.io/blob/main/CROSS_PLATFORM.md" style="color:#0071e3">Build roadmap</a></span></div>
+        <div class="spec-row"><span>Setup File</span><span><code>AppStore-Windows-x64.zip</code></span></div>
+      </div>
+      <div style="text-align:center;margin-top:44px">
+        <div class="os-pills"><a class="os-pill primary" href="https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/AppStore-Windows-x64.zip" download><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.4v7.1H3V5.5zm8.6-1.3L21 2.8v8.7h-9.4V4.2zM3 12.6h7.5v7.1L3 18.6v-6zm8.6 0H21v8.7l-9.4-1.4v-7.3z"/></svg><span>Windows</span><small>.msi</small></a><a class="os-pill soon" href="https://github.com/Gliderboi/gliderboi.github.io/blob/main/CROSS_PLATFORM.md"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.2 8.2 5.7 5.7a.5.5 0 1 1 .9-.5l1.6 2.6a7.7 7.7 0 0 1 7.6 0l1.6-2.6a.5.5 0 1 1 .9.5l-1.5 2.5A6.9 6.9 0 0 1 19 13v.5H5V13a6.9 6.9 0 0 1 2.2-4.8zM9 11a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8zm6 0a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8zM5 14.5h14V19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-4.5z"/></svg><span>Android</span><small>Soon</small></a><a class="os-pill linux" href="https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/AppStore-Linux-x86_64.AppImage" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg><span>Linux</span><small>.AppImage</small></a></div>
+        <p style="margin:14px auto 0;max-width:520px;font-size:12px;opacity:0.62">Unsigned preview build: if Windows SmartScreen appears, click <strong>More info &rarr; Run anyway</strong>. <a href="../updates/manifest.json" style="color:#0071e3">SHA-256 manifest</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Glyde Software &middot; <a href="../index.html">Home</a> &middot; <a href="../forum.html">Public Forum</a> &middot; <a href="../privacy.html">Privacy Policy</a> &middot; <a href="#" onclick="window.GLYDE_OPEN_DOWNLOADS && window.GLYDE_OPEN_DOWNLOADS(); return false;">Downloads</a></p>
+  </footer>
+
+  <script>window.GLYDE_BASE = '../';</script>
+  <script src="../assets/js/products.js"></script>
+  <script src="../assets/js/site.js?v=2"></script>
+</body>
+</html>
