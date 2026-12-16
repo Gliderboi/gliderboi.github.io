@@ -1227,3 +1227,44 @@ body.theme-dark .dl-modal p { color: var(--ink-light-muted); }
 }
 .review-stars { color: #ff9f0a; font-size: 14px; letter-spacing: 1px; }
 @media (max-width: 600px) { .review-row { grid-template-columns: 1fr; } }
+
+/* ============================================================
+   Dynamic Scrolling: Progress Line & Smooth Reveal Animations
+   ============================================================ */
+.glyde-scroll-line {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: linear-gradient(90deg, #0071e3, #5ac8fa, #bf5af2);
+  transform-origin: left center;
+  transform: scaleX(var(--glyde-scroll, 0));
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.glyde-scroll-line.active {
+  opacity: 0.92;
+}
+
+.glyde-dyn-reveal {
+  opacity: 0;
+  transform: translateY(22px) scale(0.985);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.glyde-dyn-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glyde-dyn-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

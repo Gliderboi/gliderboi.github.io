@@ -442,3 +442,37 @@
     navigator.serviceWorker.register(`${base}sw.js`).catch(() => {});
   }
 })();
+
+// Dynamic Scrolling: Progress bar, scroll reveals & subtle hero parallax
+(function () {
+  const line = document.createElement('div');
+  line.className = 'glyde-scroll-line';
+  document.body.appendChild(line);
+
+  function updateScroll() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    document.documentElement.style.setProperty('--glyde-scroll', pct.toFixed(4));
+    line.classList.toggle('active', window.scrollY > 24);
+  }
+  window.addEventListener('scroll', updateScroll, { passive: true });
+  updateScroll();
+
+  const items = document.querySelectorAll('.product-card, .feature-card, .spec-item, .hero-media, .demo-card, section');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry, idx) => {
+        if (entry.isIntersecting) {
+          entry.target.style.transitionDelay = `${Math.min(idx * 35, 180)}ms`;
+          entry.target.classList.add('glyde-dyn-reveal', 'is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
+
+    items.forEach((el) => {
+      el.classList.add('glyde-dyn-reveal');
+      io.observe(el);
+    });
+  }
+})();
