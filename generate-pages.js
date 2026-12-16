@@ -109,16 +109,6 @@ const demos = {
     <div class="spotlight-box">
       <input class="spotlight-input" id="searchInput" type="text" placeholder="Search apps or try 24 * 12..." />
       <div class="spotlight-results" id="searchResults"></div>
-    </div>`,
-  'app-store': `
-    <div id="appStoreDemoBox" style="border-radius:16px;padding:24px;background:rgba(10,132,255,0.1);border:1px solid rgba(10,132,255,0.28);min-height:130px">
-      <strong style="font-size:18px">Discover &middot; Animated Hero Reel</strong>
-      <p style="margin:8px 0 0;opacity:0.8">Real 512px icons, screenshots, homepage widgets, and PC-ready Android apps tuned for keyboard, mouse, and gamepads.</p>
-    </div>
-    <div class="demo-controls">
-      <button class="pill-btn active" data-swap-target="appStoreDemoBox" data-swap-html="<strong style='font-size:18px'>Discover &middot; Animated Hero Reel</strong><p style='margin:8px 0 0;opacity:0.8'>Real 512px icons, screenshots, homepage widgets, and PC-ready Android apps tuned for keyboard, mouse, and gamepads.</p>">Discover</button>
-      <button class="pill-btn" data-swap-target="appStoreDemoBox" data-swap-html="<strong style='font-size:18px'>Remote Install &middot; Google Sync</strong><p style='margin:8px 0 0;opacity:0.8'>Queue downloads from app-store-a02c1.web.app on your phone and watch your PC pick them up in real time.</p>">Remote Sync</button>
-      <button class="pill-btn" data-swap-target="appStoreDemoBox" data-swap-html="<strong style='font-size:18px'>Windows Hello &middot; DPAPI Vault</strong><p style='margin:8px 0 0;opacity:0.8'>Every install is protected by Face, Fingerprint, or PIN and logged with a SHA-256 hash inside an encrypted local vault.</p>">Security</button>
     </div>`
 };
 
