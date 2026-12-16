@@ -119,7 +119,23 @@ const demos = {
       <button class="pill-btn active" data-swap-target="appStoreDemoBox" data-swap-html="<strong style='font-size:18px'>Discover &middot; Animated Hero Reel</strong><p style='margin:8px 0 0;opacity:0.8'>Real 512px icons, screenshots, homepage widgets, and PC-ready Android apps tuned for keyboard, mouse, and gamepads.</p>">Discover</button>
       <button class="pill-btn" data-swap-target="appStoreDemoBox" data-swap-html="<strong style='font-size:18px'>Remote Install &middot; Google Sync</strong><p style='margin:8px 0 0;opacity:0.8'>Queue downloads from app-store-a02c1.web.app on your phone and watch your PC pick them up in real time.</p>">Remote Sync</button>
       <button class="pill-btn" data-swap-target="appStoreDemoBox" data-swap-html="<strong style='font-size:18px'>Windows Hello &middot; DPAPI Vault</strong><p style='margin:8px 0 0;opacity:0.8'>Every install is protected by Face, Fingerprint, or PIN and logged with a SHA-256 hash inside an encrypted local vault.</p>">Security</button>
-    </div>`
+    </div>`,
+  'pillisland': `
+    <div id="pillDemoBox" style="border-radius:22px;padding:18px 22px;background:linear-gradient(135deg,rgba(34,36,54,0.86),rgba(16,18,28,0.82));border:1px solid rgba(255,255,255,0.22);min-height:110px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+      <div>
+        <div style="font-size:11px;color:#c4b5fd;font-weight:700;letter-spacing:0.06em;text-transform:uppercase">Now Playing &middot; Liquid Glass</div>
+        <strong style="font-size:18px;display:block;margin-top:4px">Midnight City &mdash; M83</strong>
+        <span style="font-size:13px;opacity:0.74">Instant artwork sync, seekable bar &amp; hover transport controls</span>
+      </div>
+      <span style="padding:8px 14px;border-radius:999px;background:rgba(255,255,255,0.16);font-weight:700;font-size:13px">&#9198; &nbsp;&#9208; &nbsp;&#9197;</span>
+    </div>
+    <div class="demo-controls">
+      <button class="pill-btn active" data-swap-target="pillDemoBox" data-swap-html="<div><div style='font-size:11px;color:#c4b5fd;font-weight:700;letter-spacing:0.06em;text-transform:uppercase'>Now Playing &middot; Liquid Glass</div><strong style='font-size:18px;display:block;margin-top:4px'>Midnight City &mdash; M83</strong><span style='font-size:13px;opacity:0.74'>Instant artwork sync, seekable bar &amp; hover transport controls</span></div><span style='padding:8px 14px;border-radius:999px;background:rgba(255,255,255,0.16);font-weight:700;font-size:13px'>&#9198; &nbsp;&#9208; &nbsp;&#9197;</span>">Media</button>
+      <button class="pill-btn" data-swap-target="pillDemoBox" data-swap-html="<div><div style='font-size:11px;color:#f472b6;font-weight:700;letter-spacing:0.06em;text-transform:uppercase'>Smart 3-Second Peek</div><strong style='font-size:18px;display:block;margin-top:4px'>&#128248; Screenshot Captured</strong><span style='font-size:13px;opacity:0.74'>Also catches downloads, USB/Bluetooth devices, battery &amp; Windows alerts</span></div><span style='padding:6px 12px;border-radius:999px;background:rgba(52,211,153,0.2);color:#6ee7b7;font-weight:700;font-size:12px'>3s Peek</span>">Alerts</button>
+      <button class="pill-btn" data-swap-target="pillDemoBox" data-swap-html="<div><div style='font-size:11px;color:#fbbf24;font-weight:700;letter-spacing:0.06em;text-transform:uppercase'>Focus &amp; Reminders</div><strong style='font-size:18px;display:block;margin-top:4px'>&#9200; 25:00 Pomodoro &middot; +15m Alarm</strong><span style='font-size:13px;opacity:0.74'>Includes stopwatch, persistent reminders, auto-saved notes &amp; file shelf</span></div><span style='padding:6px 12px;border-radius:999px;background:rgba(251,191,36,0.2);color:#fcd34d;font-weight:700;font-size:12px'>Active</span>">Focus</button>
+      <button class="pill-btn" data-swap-target="pillDemoBox" data-swap-html="<div><div style='font-size:11px;color:#6ee7b7;font-weight:700;letter-spacing:0.06em;text-transform:uppercase'>Windows Playtool Sync</div><strong style='font-size:18px;display:block;margin-top:4px'>&#10022; 44 px MyFinder Clearance</strong><span style='font-size:13px;opacity:0.74'>Background-only process (hidden from Alt+Tab) that launches with Playtool</span></div><span style='padding:6px 12px;border-radius:999px;background:rgba(124,92,255,0.25);color:#c4b5fd;font-weight:700;font-size:12px'>Synced</span>">Playtool</button>
+    </div>
+    <img src="../assets/images/pillisland-features.jpg" alt="PillIsland features overview" style="width:100%;border-radius:16px;margin-top:18px;border:1px solid rgba(255,255,255,0.12)" />`
 };
 
 const winIcon = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.4v7.1H3V5.5zm8.6-1.3L21 2.8v8.7h-9.4V4.2zM3 12.6h7.5v7.1L3 18.6v-6zm8.6 0H21v8.7l-9.4-1.4v-7.3z"/></svg>`;
@@ -128,7 +144,8 @@ const linuxIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 
 function renderOsPills(p) {
   const baseRel = 'https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download';
-  const winPill = `<a class="os-pill primary" href="${baseRel}/${p.msi}" download>${winIcon}<span>Windows</span><small>.msi</small></a>`;
+  const extLabel = p.ext || '.msi';
+  const winPill = `<a class="os-pill primary" href="${baseRel}/${p.msi}" download>${winIcon}<span>Windows</span><small>${extLabel}</small></a>`;
   const androidPill = p.apk
     ? `<a class="os-pill android" href="${baseRel}/${p.apk}" download>${androidIcon}<span>Android</span><small>.apk</small></a>`
     : (p.crossPlatform ? `<a class="os-pill soon" href="https://github.com/Gliderboi/gliderboi.github.io/blob/main/CROSS_PLATFORM.md">${androidIcon}<span>Android</span><small>Soon</small></a>` : '');
@@ -160,7 +177,7 @@ for (const p of products) {
         <a href="#features">Features</a>
         <a href="#demo">Demo</a>
         <a href="#specs">Specs</a>
-        <a class="btn btn-primary btn-sm" href="https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/${p.msi}" download>Download .msi</a>
+        <a class="btn btn-primary btn-sm" href="https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/${p.msi}" download>Download ${p.ext || '.msi'}</a>
       </div>
     </div>
   </nav>

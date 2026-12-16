@@ -310,5 +310,34 @@ window.GLYDE_PRODUCTS = [
       ['Security', 'Windows Hello · DPAPI · SHA-256 Audit'],
       ['Web Companion', 'app-store-a02c1.web.app']
     ]
+  },
+  {
+    id: 'pillisland',
+    name: 'PillIsland',
+    short: 'PillIsland',
+    category: 'Productivity',
+    tagline: 'Dynamic Island in liquid glass for Windows.',
+    description: 'A translucent Liquid Glass floating pill built natively for Windows — with instant media controls, 3-second smart notifications (screenshots, downloads, devices, battery), focus timer, reminders, auto-saved notes, and native MyDockFinder & Windows Playtool integration.',
+    version: '1.0.0',
+    size: '322.8 MB',
+    msi: 'PillIsland-Setup-1.0.0.exe',
+    ext: '.exe',
+    image: 'assets/images/pillisland.jpg',
+    theme: 'dark',
+    accent: '#7c5cff',
+    badge: 'Dynamic Island · Liquid Glass',
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="4"/><circle cx="8" cy="12" r="1.5" fill="currentColor"/><path d="M13 10.5v3"/><path d="M16 9.5v5"/></svg>`,
+    features: [
+      ['Liquid Glass & Smart 3s Peek', 'Rests cleanly below MyFinder on your desktop, tucks away over active app windows, and peeks on top for 3 seconds whenever anything changes.'],
+      ['Instant Media & All-in-One Alerts', 'Real-time Windows SMTC controls with album art, plus instant notifications for screenshots, downloads, USB/Bluetooth devices, battery, volume, and Windows alerts.'],
+      ['7 Scrollable Modules + Playtool Sync', 'Scroll through Media, Alerts & Reminders, Focus Timer & Stopwatch, Auto-Saved Notes, Drag-and-Drop Shelf, Quick Tools, and Glass settings — synced with Windows Playtool.']
+    ],
+    specs: [
+      ['Platform', 'Windows 10 / 11 (x64)'],
+      ['Installer', 'Standalone Windows Setup (.exe, per-user)'],
+      ['Integrations', 'Windows Playtool · MyDockFinder · SMTC'],
+      ['Version', '1.0.0'],
+      ['Download Size', '322.8 MB']
+    ]
   }
 ];

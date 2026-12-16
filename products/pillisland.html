@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PillIsland — Glyde Software</title>
+  <meta name="description" content="A translucent Liquid Glass floating pill built natively for Windows — with instant media controls, 3-second smart notifications (screenshots, downloads, devices, battery), focus timer, reminders, auto-saved notes, and native MyDockFinder & Windows Playtool integration." />
+  <link rel="stylesheet" href="../assets/css/site.css" />
+</head>
+<body class="theme-dark">
+  <div id="gnavMount"></div>
+
+  <nav class="lnav">
+    <div class="lnav-inner">
+      <span class="lnav-title">PillIsland</span>
+      <div class="lnav-links">
+        <a href="#overview">Overview</a>
+        <a href="#features">Features</a>
+        <a href="#demo">Demo</a>
+        <a href="#specs">Specs</a>
+        <a class="btn btn-primary btn-sm" href="https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/PillIsland-Setup-1.0.0.exe" download>Download .exe</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="overview">
+    <section class="p-hero">
+      <div class="p-hero-badge">Dynamic Island · Liquid Glass &middot; v1.0.0</div>
+      <h1>PillIsland</h1>
+      <p>A translucent Liquid Glass floating pill built natively for Windows — with instant media controls, 3-second smart notifications (screenshots, downloads, devices, battery), focus timer, reminders, auto-saved notes, and native MyDockFinder & Windows Playtool integration.</p>
+      <div class="os-pills"><a class="os-pill primary" href="https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/PillIsland-Setup-1.0.0.exe" download><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.4v7.1H3V5.5zm8.6-1.3L21 2.8v8.7h-9.4V4.2zM3 12.6h7.5v7.1L3 18.6v-6zm8.6 0H21v8.7l-9.4-1.4v-7.3z"/></svg><span>Windows</span><small>.exe</small></a></div>
+      <div class="p-hero-img" data-scrub="hero">
+        <img src="../assets/images/pillisland.jpg" alt="PillIsland" />
+      </div>
+    </section>
+
+    <section class="p-section reveal" id="features">
+      <h2>Built for how you work.</h2>
+      <p class="sub">Dynamic Island in liquid glass for Windows.</p>
+      <div class="feat-grid">
+        
+          <article class="feat-card">
+            <h3>Liquid Glass & Smart 3s Peek</h3>
+            <p>Rests cleanly below MyFinder on your desktop, tucks away over active app windows, and peeks on top for 3 seconds whenever anything changes.</p>
+          </article>
+        
+          <article class="feat-card">
+            <h3>Instant Media & All-in-One Alerts</h3>
+            <p>Real-time Windows SMTC controls with album art, plus instant notifications for screenshots, downloads, USB/Bluetooth devices, battery, volume, and Windows alerts.</p>
+          </article>
+        
+          <article class="feat-card">
+            <h3>7 Scrollable Modules + Playtool Sync</h3>
+            <p>Scroll through Media, Alerts & Reminders, Focus Timer & Stopwatch, Auto-Saved Notes, Drag-and-Drop Shelf, Quick Tools, and Glass settings — synced with Windows Playtool.</p>
+          </article>
+        
+      </div>
+    </section>
+
+    <section class="p-section reveal" id="demo">
+      <h2>Interactive preview.</h2>
+      <p class="sub">Try a live mockup of PillIsland right in your browser before installing.</p>
+      <div class="demo-shell">
+        <div class="window-dots"><i></i><i></i><i></i></div>
+        
+    <div id="pillDemoBox" style="border-radius:22px;padding:18px 22px;background:linear-gradient(135deg,rgba(34,36,54,0.86),rgba(16,18,28,0.82));border:1px solid rgba(255,255,255,0.22);min-height:110px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+      <div>
+        <div style="font-size:11px;color:#c4b5fd;font-weight:700;letter-spacing:0.06em;text-transform:uppercase">Now Playing &middot; Liquid Glass</div>
+        <strong style="font-size:18px;display:block;margin-top:4px">Midnight City &mdash; M83</strong>
+        <span style="font-size:13px;opacity:0.74">Instant artwork sync, seekable bar &amp; hover transport controls</span>
+      </div>
+      <span style="padding:8px 14px;border-radius:999px;background:rgba(255,255,255,0.16);font-weight:700;font-size:13px">&#9198; &nbsp;&#9208; &nbsp;&#9197;</span>
+    </div>
+    <div class="demo-controls">
+      <button class="pill-btn active" data-swap-target="pillDemoBox" data-swap-html="<div><div style='font-size:11px;color:#c4b5fd;font-weight:700;letter-spacing:0.06em;text-transform:uppercase'>Now Playing &middot; Liquid Glass</div><strong style='font-size:18px;display:block;margin-top:4px'>Midnight City &mdash; M83</strong><span style='font-size:13px;opacity:0.74'>Instant artwork sync, seekable bar &amp; hover transport controls</span></div><span style='padding:8px 14px;border-radius:999px;background:rgba(255,255,255,0.16);font-weight:700;font-size:13px'>&#9198; &nbsp;&#9208; &nbsp;&#9197;</span>">Media</button>
+      <button class="pill-btn" data-swap-target="pillDemoBox" data-swap-html="<div><div style='font-size:11px;color:#f472b6;font-weight:700;letter-spacing:0.06em;text-transform:uppercase'>Smart 3-Second Peek</div><strong style='font-size:18px;display:block;margin-top:4px'>&#128248; Screenshot Captured</strong><span style='font-size:13px;opacity:0.74'>Also catches downloads, USB/Bluetooth devices, battery &amp; Windows alerts</span></div><span style='padding:6px 12px;border-radius:999px;background:rgba(52,211,153,0.2);color:#6ee7b7;font-weight:700;font-size:12px'>3s Peek</span>">Alerts</button>
+      <button class="pill-btn" data-swap-target="pillDemoBox" data-swap-html="<div><div style='font-size:11px;color:#fbbf24;font-weight:700;letter-spacing:0.06em;text-transform:uppercase'>Focus &amp; Reminders</div><strong style='font-size:18px;display:block;margin-top:4px'>&#9200; 25:00 Pomodoro &middot; +15m Alarm</strong><span style='font-size:13px;opacity:0.74'>Includes stopwatch, persistent reminders, auto-saved notes &amp; file shelf</span></div><span style='padding:6px 12px;border-radius:999px;background:rgba(251,191,36,0.2);color:#fcd34d;font-weight:700;font-size:12px'>Active</span>">Focus</button>
+      <button class="pill-btn" data-swap-target="pillDemoBox" data-swap-html="<div><div style='font-size:11px;color:#6ee7b7;font-weight:700;letter-spacing:0.06em;text-transform:uppercase'>Windows Playtool Sync</div><strong style='font-size:18px;display:block;margin-top:4px'>&#10022; 44 px MyFinder Clearance</strong><span style='font-size:13px;opacity:0.74'>Background-only process (hidden from Alt+Tab) that launches with Playtool</span></div><span style='padding:6px 12px;border-radius:999px;background:rgba(124,92,255,0.25);color:#c4b5fd;font-weight:700;font-size:12px'>Synced</span>">Playtool</button>
+    </div>
+    <img src="../assets/images/pillisland-features.jpg" alt="PillIsland features overview" style="width:100%;border-radius:16px;margin-top:18px;border:1px solid rgba(255,255,255,0.12)" />
+      </div>
+    </section>
+
+    <section class="p-section reveal" id="specs">
+      <h2>Technical specifications.</h2>
+      <p class="sub">Standalone per-user Windows Installer with Desktop &amp; Start Menu shortcuts.</p>
+      <div class="specs-table">
+        <div class="spec-row"><span>Platform</span><span>Windows 10 / 11 (x64)</span></div><div class="spec-row"><span>Installer</span><span>Standalone Windows Setup (.exe, per-user)</span></div><div class="spec-row"><span>Integrations</span><span>Windows Playtool · MyDockFinder · SMTC</span></div><div class="spec-row"><span>Version</span><span>1.0.0</span></div><div class="spec-row"><span>Download Size</span><span>322.8 MB</span></div>
+        
+        <div class="spec-row"><span>Setup File</span><span><code>PillIsland-Setup-1.0.0.exe</code></span></div>
+      </div>
+      <div style="text-align:center;margin-top:44px">
+        <div class="os-pills"><a class="os-pill primary" href="https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/PillIsland-Setup-1.0.0.exe" download><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.4v7.1H3V5.5zm8.6-1.3L21 2.8v8.7h-9.4V4.2zM3 12.6h7.5v7.1L3 18.6v-6zm8.6 0H21v8.7l-9.4-1.4v-7.3z"/></svg><span>Windows</span><small>.exe</small></a></div>
+        <p style="margin:14px auto 0;max-width:520px;font-size:12px;opacity:0.62">Unsigned preview build: if Windows SmartScreen appears, click <strong>More info &rarr; Run anyway</strong>. <a href="../updates/manifest.json" style="color:#0071e3">SHA-256 manifest</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Glyde Software &middot; <a href="../index.html">Home</a> &middot; <a href="../forum.html">Public Forum</a> &middot; <a href="../privacy.html">Privacy Policy</a> &middot; <a href="#" onclick="window.GLYDE_OPEN_DOWNLOADS && window.GLYDE_OPEN_DOWNLOADS(); return false;">Downloads</a></p>
+  </footer>
+
+  <script>window.GLYDE_BASE = '../';</script>
+  <script src="../assets/js/products.js"></script>
+  <script src="../assets/js/site.js?v=2"></script>
+</body>
+</html>
