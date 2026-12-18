@@ -118,20 +118,10 @@
   }
 
   async function init(opts) {
-    const { appId, appName, currentVersion, manifestUrl, whatsNewBullets } = opts || {};
+    const { appId, appName, currentVersion, whatsNewBullets } = opts || {};
     if (Array.isArray(whatsNewBullets) && whatsNewBullets.length) {
       showWhatsNewModal(appName || appId, currentVersion, whatsNewBullets);
     }
-    if (!manifestUrl) return;
-    try {
-      const sep = manifestUrl.includes('?') ? '&' : '?';
-      const res = await fetch(`${manifestUrl}${sep}t=${Date.now()}`, { cache: 'no-store' });
-      const data = await res.json();
-      const entry = data?.apps?.[appId];
-      if (entry && isNewer(entry.version, currentVersion)) {
-        showUpdateToast(entry, appId, false);
-      }
-    } catch {}
   }
 
   async function checkNow(opts) {
