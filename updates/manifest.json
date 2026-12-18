@@ -1,6 +1,6 @@
 ﻿{
     "schemaVersion":  1,
-    "generatedAt":  "2026-12-18T12:47:50.7403518Z",
+    "generatedAt":  "2026-12-18T13:20:58.2697444Z",
     "releaseBase":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download",
     "apps":  {
                  "dex-bridge":  {
@@ -71,8 +71,8 @@
                                 "version":  "1.1.0",
                                 "file":  "Safari-Setup.msi",
                                 "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/Safari-Setup.msi",
-                                "sizeBytes":  6569984,
-                                "sha256":  "e531cea0b227648b03dd0144f12aa972fcae8f2f4c62c414ef0383480c16b3c8",
+                                "sizeBytes":  6578176,
+                                "sha256":  "ca38bb34ef8df77dbda915188bfcfb4bcb6f384e4eb39f5fac36b1685e34020c",
                                 "notes":  "Security fix (blocks script/data URLs), debounced Smart Search optimization, top-right update notification, and What\u0027s New dialog."
                             },
                  "windows-playtool":  {

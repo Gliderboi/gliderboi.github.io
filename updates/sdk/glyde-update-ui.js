@@ -81,6 +81,13 @@
         act.style.pointerEvents = 'none';
         global.GlydeUpdateUI.onInstallClick(entry, box, act);
       });
+    } else if (global.chrome?.webview?.postMessage && location.hostname === 'app.safari') {
+      act.addEventListener('click', (e) => {
+        e.preventDefault();
+        act.textContent = 'Updating…';
+        act.style.pointerEvents = 'none';
+        global.chrome.webview.postMessage(JSON.stringify({ t: 'action', a: 'installUpdate' }));
+      });
     }
     document.body.appendChild(box);
   }
