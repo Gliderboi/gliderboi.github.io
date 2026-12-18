@@ -67,7 +67,7 @@ async function downloadAndInstall(entry, onBeforeExit) {
   }
 
   const exePath = process.execPath;
-  const cmd = `Start-Process msiexec.exe -ArgumentList '/i','"${tmpPath}"','/qn','/norestart' -Wait; Start-Process '"${exePath}"'`;
+  const cmd = `Start-Process msiexec.exe -ArgumentList '/i','"${tmpPath}"','/qn','/norestart' -Wait; Remove-Item -LiteralPath '"${tmpPath}"' -Force -ErrorAction SilentlyContinue; Start-Process '"${exePath}"'`;
   spawn('powershell.exe', ['-NoProfile', '-WindowStyle', 'Hidden', '-Command', cmd], {
     detached: true,
     stdio: 'ignore',

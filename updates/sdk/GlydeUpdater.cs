@@ -75,7 +75,7 @@ namespace GlydeUpdates
             }
 
             string exePath = Process.GetCurrentProcess().MainModule?.FileName ?? "";
-            string psCmd = "Start-Process msiexec.exe -ArgumentList '/i', '\"" + tmpPath + "\"', '/qn', '/norestart' -Wait"
+            string psCmd = "Start-Process msiexec.exe -ArgumentList '/i', '\"" + tmpPath + "\"', '/qn', '/norestart' -Wait; Remove-Item -LiteralPath '\"" + tmpPath + "\"' -Force -ErrorAction SilentlyContinue"
                 + (string.IsNullOrEmpty(exePath) ? "" : "; Start-Process '\"" + exePath + "\"'");
             Process.Start(new ProcessStartInfo
             {

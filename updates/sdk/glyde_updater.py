@@ -55,7 +55,10 @@ def download_and_install(entry: dict[str, Any], exit_app: bool = True, relaunch_
         raise RuntimeError("Downloaded MSI failed SHA-256 verification.")
 
     exe = relaunch_exe or (sys.executable if getattr(sys, "frozen", False) else "")
-    ps_cmd = f"Start-Process msiexec.exe -ArgumentList '/i','\"{tmp_path}\"','/qn','/norestart' -Wait"
+    ps_cmd = (
+        f"Start-Process msiexec.exe -ArgumentList '/i','\"{tmp_path}\"','/qn','/norestart' -Wait; "
+        f"Remove-Item -LiteralPath '\"{tmp_path}\"' -Force -ErrorAction SilentlyContinue"
+    )
     if exe:
         ps_cmd += f"; Start-Process '\"{exe}\"'"
     subprocess.Popen(
