@@ -110,5 +110,22 @@
     } catch {}
   }
 
-  global.GlydeUpdateUI = { init, showUpdateToast, showWhatsNewModal };
+  async function checkNow(opts) {
+    const { appId, currentVersion, manifestUrl } = opts || {};
+    if (!manifestUrl) return { ok: false, message: 'No manifest URL configured.' };
+    try {
+      const res = await fetch(manifestUrl, { cache: 'no-store' });
+      const data = await res.json();
+      const entry = data?.apps?.[appId];
+      if (entry && isNewer(entry.version, currentVersion)) {
+        showUpdateToast(entry);
+        return { ok: true, hasUpdate: true, version: entry.version, url: entry.url };
+      }
+      return { ok: true, hasUpdate: false, version: currentVersion };
+    } catch (e) {
+      return { ok: false, message: e?.message || 'Could not reach update server.' };
+    }
+  }
+
+  global.GlydeUpdateUI = { init, checkNow, showUpdateToast, showWhatsNewModal };
 })(window);

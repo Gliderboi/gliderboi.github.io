@@ -1,6 +1,6 @@
 ﻿{
     "schemaVersion":  1,
-    "generatedAt":  "2026-12-18T12:28:48.5616590Z",
+    "generatedAt":  "2026-12-18T12:46:46.1040869Z",
     "releaseBase":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download",
     "apps":  {
                  "dex-bridge":  {
@@ -72,7 +72,7 @@
                                 "file":  "Safari-Setup.msi",
                                 "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/Safari-Setup.msi",
                                 "sizeBytes":  6569984,
-                                "sha256":  "3e055689f5700bd042d95d513547697920c7a86081fed763db7397da2e9d59a1",
+                                "sha256":  "84a01708924008b39beafe01d6144f619eea75ba2f791681d94e737a94d43156",
                                 "notes":  "Security fix (blocks script/data URLs), debounced Smart Search optimization, top-right update notification, and What\u0027s New dialog."
                             },
                  "windows-playtool":  {
@@ -90,7 +90,7 @@
                                   "file":  "GlydeAI-Setup.msi",
                                   "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/GlydeAI-Setup.msi",
                                   "sizeBytes":  227822657,
-                                  "sha256":  "b0c3de5e8588bf458e8bfcced80182165bd08683f3cdc6959d626b60ccca71ce",
+                                  "sha256":  "38023139233a397012e47d12436c2a84183c5b6153f77c87b9d9a58d2f22300f",
                                   "notes":  "Fixed ChatGPT \u0026 GitHub Copilot sign-in on all PCs, added top-right update box, and What\u0027s New dialog."
                               },
                  "drop":  {
