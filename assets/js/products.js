@@ -174,7 +174,7 @@ window.GLYDE_PRODUCTS = [
     category: 'Productivity',
     tagline: 'The web, wonderfully quiet.',
     description: 'A clean, fast WebView2 browser inspired by macOS Safari — built natively on .NET 10 with minimal chrome and instant launch.',
-    version: '1.1.0',
+    version: '1.2.0',
     size: '6.27 MB',
     msi: 'Safari-Setup.msi',
     image: 'assets/images/safari-browser.jpg',
