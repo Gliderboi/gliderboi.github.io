@@ -74,11 +74,15 @@ namespace GlydeUpdates
                 }
             }
 
+            string exePath = Process.GetCurrentProcess().MainModule?.FileName ?? "";
+            string psCmd = "Start-Process msiexec.exe -ArgumentList '/i', '\"" + tmpPath + "\"', '/qn', '/norestart' -Wait"
+                + (string.IsNullOrEmpty(exePath) ? "" : "; Start-Process '\"" + exePath + "\"'");
             Process.Start(new ProcessStartInfo
             {
-                FileName = "msiexec.exe",
-                Arguments = "/i \"" + tmpPath + "\" /passive",
-                UseShellExecute = true
+                FileName = "powershell.exe",
+                Arguments = "-NoProfile -WindowStyle Hidden -Command \"" + psCmd.Replace("\"", "\\\"") + "\"",
+                UseShellExecute = false,
+                CreateNoWindow = true
             });
             Environment.Exit(0);
         }

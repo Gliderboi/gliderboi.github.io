@@ -66,7 +66,13 @@ async function downloadAndInstall(entry, onBeforeExit) {
     throw new Error('Downloaded MSI failed SHA-256 verification.');
   }
 
-  spawn('msiexec.exe', ['/i', tmpPath, '/passive'], { detached: true, stdio: 'ignore' }).unref();
+  const exePath = process.execPath;
+  const cmd = `Start-Process msiexec.exe -ArgumentList '/i','"${tmpPath}"','/qn','/norestart' -Wait; Start-Process '"${exePath}"'`;
+  spawn('powershell.exe', ['-NoProfile', '-WindowStyle', 'Hidden', '-Command', cmd], {
+    detached: true,
+    stdio: 'ignore',
+    windowsHide: true
+  }).unref();
   if (typeof onBeforeExit === 'function') onBeforeExit();
   else process.exit(0);
 }

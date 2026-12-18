@@ -38,7 +38,7 @@ def check_for_update(app_id: str, current_version: str, manifest_url: str) -> di
     return entry
 
 
-def download_and_install(entry: dict[str, Any], exit_app: bool = True) -> str:
+def download_and_install(entry: dict[str, Any], exit_app: bool = True, relaunch_exe: str | None = None) -> str:
     fd, tmp_path = tempfile.mkstemp(prefix=f"GlydeUpdate-{entry['version']}-", suffix=".msi")
     os.close(fd)
 
@@ -54,7 +54,15 @@ def download_and_install(entry: dict[str, Any], exit_app: bool = True) -> str:
         os.remove(tmp_path)
         raise RuntimeError("Downloaded MSI failed SHA-256 verification.")
 
-    subprocess.Popen(["msiexec.exe", "/i", tmp_path, "/passive"], close_fds=True)
+    exe = relaunch_exe or (sys.executable if getattr(sys, "frozen", False) else "")
+    ps_cmd = f"Start-Process msiexec.exe -ArgumentList '/i','\"{tmp_path}\"','/qn','/norestart' -Wait"
+    if exe:
+        ps_cmd += f"; Start-Process '\"{exe}\"'"
+    subprocess.Popen(
+        ["powershell.exe", "-NoProfile", "-WindowStyle", "Hidden", "-Command", ps_cmd],
+        close_fds=True,
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+    )
     if exit_app:
         sys.exit(0)
     return tmp_path

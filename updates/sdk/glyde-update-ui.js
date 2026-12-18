@@ -68,11 +68,20 @@
       <div class="glyde-upd-body">${entry.notes || `${entry.name || 'A new update'} is ready to download.`}</div>
       <div class="glyde-upd-actions">
         <button type="button" class="glyde-upd-btn ghost">Later</button>
-        <a class="glyde-upd-btn primary" href="${entry.url}" target="_blank" rel="noopener noreferrer">Update</a>
+        <a class="glyde-upd-btn primary" id="glydeUpdAction" href="${entry.url}" target="_blank" rel="noopener noreferrer">Update</a>
       </div>
     `;
     box.querySelector('.glyde-upd-close').onclick = () => box.remove();
     box.querySelector('.ghost').onclick = () => box.remove();
+    const act = box.querySelector('#glydeUpdAction');
+    if (typeof global.GlydeUpdateUI?.onInstallClick === 'function') {
+      act.addEventListener('click', (e) => {
+        e.preventDefault();
+        act.textContent = 'Updating…';
+        act.style.pointerEvents = 'none';
+        global.GlydeUpdateUI.onInstallClick(entry, box, act);
+      });
+    }
     document.body.appendChild(box);
   }
 
