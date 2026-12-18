@@ -55,7 +55,14 @@
     document.head.appendChild(st);
   }
 
-  function showUpdateToast(entry) {
+  function showUpdateToast(entry, appId = 'app', force = false) {
+    const seenKey = `glyde_upd_seen_${appId}_${entry.version}`;
+    if (!force) {
+      try {
+        if (localStorage.getItem(seenKey) === '1') return;
+        localStorage.setItem(seenKey, '1');
+      } catch {}
+    }
     injectStyles();
     if (document.querySelector('.glyde-upd-toast')) return;
     const box = document.createElement('div');
@@ -117,11 +124,12 @@
     }
     if (!manifestUrl) return;
     try {
-      const res = await fetch(manifestUrl, { cache: 'no-store' });
+      const sep = manifestUrl.includes('?') ? '&' : '?';
+      const res = await fetch(`${manifestUrl}${sep}t=${Date.now()}`, { cache: 'no-store' });
       const data = await res.json();
       const entry = data?.apps?.[appId];
       if (entry && isNewer(entry.version, currentVersion)) {
-        showUpdateToast(entry);
+        showUpdateToast(entry, appId, false);
       }
     } catch {}
   }
@@ -130,11 +138,12 @@
     const { appId, currentVersion, manifestUrl } = opts || {};
     if (!manifestUrl) return { ok: false, message: 'No manifest URL configured.' };
     try {
-      const res = await fetch(manifestUrl, { cache: 'no-store' });
+      const sep = manifestUrl.includes('?') ? '&' : '?';
+      const res = await fetch(`${manifestUrl}${sep}t=${Date.now()}`, { cache: 'no-store' });
       const data = await res.json();
       const entry = data?.apps?.[appId];
       if (entry && isNewer(entry.version, currentVersion)) {
-        showUpdateToast(entry);
+        showUpdateToast(entry, appId, true);
         return { ok: true, hasUpdate: true, version: entry.version, url: entry.url };
       }
       return { ok: true, hasUpdate: false, version: currentVersion };
