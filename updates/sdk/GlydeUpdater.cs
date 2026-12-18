@@ -83,6 +83,17 @@ namespace GlydeUpdates
             Environment.Exit(0);
         }
 
+        public static bool ShouldShowWhatsNew(string appId, string currentVersion)
+        {
+            string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "GlydeSoftware");
+            Directory.CreateDirectory(dir);
+            string marker = Path.Combine(dir, appId + ".last_seen_version");
+            string last = File.Exists(marker) ? File.ReadAllText(marker).Trim() : "";
+            if (string.Equals(last, currentVersion, StringComparison.OrdinalIgnoreCase)) return false;
+            try { File.WriteAllText(marker, currentVersion); } catch { }
+            return true;
+        }
+
         private static bool IsNewer(string latest, string current)
         {
             Version vLatest, vCurrent;

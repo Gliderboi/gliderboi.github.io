@@ -58,3 +58,23 @@ def download_and_install(entry: dict[str, Any], exit_app: bool = True) -> str:
     if exit_app:
         sys.exit(0)
     return tmp_path
+
+
+def should_show_whats_new(app_id: str, current_version: str, state_dir: str | None = None) -> bool:
+    """Return True on the first launch after updating to current_version."""
+    base = state_dir or os.path.join(os.environ.get("LOCALAPPDATA") or tempfile.gettempdir(), "GlydeSoftware")
+    os.makedirs(base, exist_ok=True)
+    marker = os.path.join(base, f"{app_id}.last_seen_version")
+    try:
+        with open(marker, "r", encoding="utf-8") as f:
+            last = f.read().strip()
+    except OSError:
+        last = ""
+    if last == current_version:
+        return False
+    try:
+        with open(marker, "w", encoding="utf-8") as f:
+            f.write(current_version)
+    except OSError:
+        pass
+    return True

@@ -1,6 +1,6 @@
-{
+﻿{
     "schemaVersion":  1,
-    "generatedAt":  "2026-12-17T12:14:58.8405735Z",
+    "generatedAt":  "2026-12-18T12:28:48.5616590Z",
     "releaseBase":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download",
     "apps":  {
                  "dex-bridge":  {
@@ -68,12 +68,12 @@
                                 },
                  "safari":  {
                                 "name":  "Safari",
-                                "version":  "1.0.0",
+                                "version":  "1.1.0",
                                 "file":  "Safari-Setup.msi",
                                 "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/Safari-Setup.msi",
-                                "sizeBytes":  6565888,
-                                "sha256":  "cba151feb708f7864cc6a2f4d88680bf3420eb145f1a7af2e5a3c9e6df265b8d",
-                                "notes":  ".NET 10 WebView2 browser release."
+                                "sizeBytes":  6569984,
+                                "sha256":  "3e055689f5700bd042d95d513547697920c7a86081fed763db7397da2e9d59a1",
+                                "notes":  "Security fix (blocks script/data URLs), debounced Smart Search optimization, top-right update notification, and What\u0027s New dialog."
                             },
                  "windows-playtool":  {
                                           "name":  "Windows PlayTool",
@@ -86,12 +86,12 @@
                                       },
                  "glyde-ai":  {
                                   "name":  "Glyde AI",
-                                  "version":  "1.0.0",
+                                  "version":  "1.1.0",
                                   "file":  "GlydeAI-Setup.msi",
                                   "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/GlydeAI-Setup.msi",
-                                  "sizeBytes":  227789881,
-                                  "sha256":  "e35d4b5b14956a0fe3f7ffedaa35a851a7a4af1ab092766ec519e545ab437381",
-                                  "notes":  "Conversational Windows assistant (Alt + Space)."
+                                  "sizeBytes":  227822657,
+                                  "sha256":  "b0c3de5e8588bf458e8bfcced80182165bd08683f3cdc6959d626b60ccca71ce",
+                                  "notes":  "Fixed ChatGPT \u0026 GitHub Copilot sign-in on all PCs, added top-right update box, and What\u0027s New dialog."
                               },
                  "drop":  {
                               "name":  "Drop",

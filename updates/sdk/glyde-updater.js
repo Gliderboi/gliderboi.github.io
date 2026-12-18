@@ -71,4 +71,15 @@ async function downloadAndInstall(entry, onBeforeExit) {
   else process.exit(0);
 }
 
-module.exports = { checkForUpdate, downloadAndInstall };
+function shouldShowWhatsNew(appId, currentVersion, stateDir) {
+  const base = stateDir || path.join(process.env.LOCALAPPDATA || os.tmpdir(), 'GlydeSoftware');
+  fs.mkdirSync(base, { recursive: true });
+  const marker = path.join(base, `${appId}.last_seen_version`);
+  let last = '';
+  try { last = fs.readFileSync(marker, 'utf8').trim(); } catch {}
+  if (last === currentVersion) return false;
+  try { fs.writeFileSync(marker, currentVersion, 'utf8'); } catch {}
+  return true;
+}
+
+module.exports = { checkForUpdate, downloadAndInstall, shouldShowWhatsNew };
