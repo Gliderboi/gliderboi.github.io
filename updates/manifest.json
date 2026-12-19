@@ -1,6 +1,6 @@
 ﻿{
     "schemaVersion":  1,
-    "generatedAt":  "2026-12-18T13:24:12.3023045Z",
+    "generatedAt":  "2026-12-19T00:47:59.2597916Z",
     "releaseBase":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download",
     "apps":  {
                  "dex-bridge":  {
@@ -68,12 +68,12 @@
                                 },
                  "safari":  {
                                 "name":  "Safari",
-                                "version":  "1.2.0",
+                                "version":  "1.2.1",
                                 "file":  "Safari-Setup.msi",
                                 "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/Safari-Setup.msi",
                                 "sizeBytes":  6578176,
-                                "sha256":  "2f4c15557c2d2f3620e47b0f13ab05f0f82373aa6547b6a1881834fe5b49a722",
-                                "notes":  "Security fix (tightened URI scheme blocking), tab \u0026 Smart Search optimization, Downloads Completed fix, and silent /qn auto-updater."
+                                "sha256":  "c2d99071054445c3db73949721d55f1320c64c69361e314d901ca7e899749875",
+                                "notes":  "Major page-load speed boost (removed 104 per-tab WebView2 IPC filters, enabled AsyncDns) and disabled auto new-tab update popups."
                             },
                  "windows-playtool":  {
                                           "name":  "Windows PlayTool",
