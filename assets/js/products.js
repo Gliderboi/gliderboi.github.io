@@ -317,7 +317,7 @@ window.GLYDE_PRODUCTS = [
     short: 'PillIsland',
     category: 'Productivity',
     tagline: 'Dynamic Island in liquid glass for Windows.',
-    description: 'A translucent Liquid Glass floating pill built natively for Windows — with instant media controls, 3-second smart notifications (screenshots, downloads, devices, battery), focus timer, reminders, auto-saved notes, and native MyDockFinder & Windows Playtool integration.',
+    description: 'A translucent Liquid Glass floating pill built natively for Windows — with instant media controls, macOS frosted glass right-click menu, 3-second smart notifications (screenshots, downloads, devices, battery), focus timer, reminders, auto-saved notes, and native MyDockFinder & Windows Playtool integration.',
     version: '1.0.0',
     size: '322.8 MB',
     msi: 'PillIsland-Setup-1.0.0.exe',
@@ -330,7 +330,7 @@ window.GLYDE_PRODUCTS = [
     features: [
       ['Liquid Glass & Smart 3s Peek', 'Rests cleanly below MyFinder on your desktop, tucks away over active app windows, and peeks on top for 3 seconds whenever anything changes.'],
       ['Instant Media & All-in-One Alerts', 'Real-time Windows SMTC controls with album art, plus instant notifications for screenshots, downloads, USB/Bluetooth devices, battery, volume, and Windows alerts.'],
-      ['7 Scrollable Modules + Playtool Sync', 'Scroll through Media, Alerts & Reminders, Focus Timer & Stopwatch, Auto-Saved Notes, Drag-and-Drop Shelf, Quick Tools, and Glass settings — synced with Windows Playtool.']
+      ['Apple Glass Menu & 7 Modules', 'Updated macOS frosted-glass right-click menu plus scrollable Media, Reminders, Focus Timer, Notes, File Shelf, Quick Tools, and Glass settings.']
     ],
     specs: [
       ['Platform', 'Windows 10 / 11 (x64)'],
@@ -338,6 +338,36 @@ window.GLYDE_PRODUCTS = [
       ['Integrations', 'Windows Playtool · MyDockFinder · SMTC'],
       ['Version', '1.0.0'],
       ['Download Size', '322.8 MB']
+    ]
+  },
+  {
+    id: 'airdive',
+    name: 'AirDive',
+    short: 'AirDive',
+    category: 'System & AI',
+    tagline: 'Your voice-first Windows co-pilot.',
+    description: 'A sleek translucent Dynamic Island assistant powered by your ChatGPT plan (official Sign in with ChatGPT — zero API keys), NVIDIA Parakeet 0.6B local speech recognition, Transparency Mode noise isolation, voice calibration, a fictional virtual cursor & keyboard overlay, and instant Windows shortcuts.',
+    version: '1.0.0',
+    size: '66.9 MB',
+    msi: 'AirDive-Setup-1.0.0.exe',
+    ext: '.exe',
+    image: 'assets/images/airdive.jpg',
+    theme: 'dark',
+    accent: '#38bdf8',
+    badge: 'Voice AI · Parakeet 0.6B',
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 21 4l-7.5 17-2.8-6.7z"/><path d="M10.7 14.3 21 4"/></svg>`,
+    features: [
+      ['Parakeet 0.6B + Transparency Mode', 'Hybrid local speech recognition pairs live preview with NVIDIA Parakeet TDT 0.6B v2 INT8, real-time 85 Hz voice isolation, and 4-phrase personal voice calibration (zero audio saved).'],
+      ['Virtual Cursor & Light-Speed Control', 'Animates its own separate floating cursor and live keystroke badge, executes 40+ Windows shortcuts in 0 ms, and auto-fades out smoothly during YouTube/game fullscreen.'],
+      ['Smart 30s Follow-Up & Safety', 'For 30 seconds after any task finishes, hover or say "Hey AirDrop" to keep talking — then closes the mic back to click-only. Official ChatGPT plan sign-in encrypted with DPAPI.']
+    ],
+    specs: [
+      ['Platform', 'Windows 10 / 11 (x64)'],
+      ['Installer', 'Standalone Windows Setup (.exe, per-user)'],
+      ['Local Speech', 'Parakeet TDT 0.6B v2 INT8 · Piper TTS · Silero VAD'],
+      ['AI Access', 'Official Sign in with ChatGPT (No API keys)'],
+      ['Version', '1.0.0'],
+      ['Download Size', '66.9 MB']
     ]
   }
 ];

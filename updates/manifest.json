@@ -1,6 +1,6 @@
 ﻿{
     "schemaVersion":  1,
-    "generatedAt":  "2026-12-19T00:47:59.2597916Z",
+    "generatedAt":  "2026-12-26T10:40:29.7885219Z",
     "releaseBase":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download",
     "apps":  {
                  "dex-bridge":  {
@@ -110,6 +110,24 @@
                                 "sizeBytes":  372736,
                                 "sha256":  "52abe2bcf9967529c1d8fabdbd6ccfe8c585ac4e6517e48dc5d96f860f27b205",
                                 "notes":  "Spotlight-fast launcher (Ctrl + Space)."
-                            }
+                            },
+                 "pillisland":  {
+                                    "name":  "PillIsland",
+                                    "version":  "1.0.0",
+                                    "file":  "PillIsland-Setup-1.0.0.exe",
+                                    "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/PillIsland-Setup-1.0.0.exe",
+                                    "sizeBytes":  338482266,
+                                    "sha256":  "cd9ce4248ae9fd19113852b47fb0f052d222133db0a9e19b0e0cbe175d23d489",
+                                    "notes":  "Liquid Glass Dynamic Island with Apple frosted-glass right-click menu."
+                                },
+                 "airdive":  {
+                                 "name":  "AirDive",
+                                 "version":  "1.0.0",
+                                 "file":  "AirDive-Setup-1.0.0.exe",
+                                 "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/AirDive-Setup-1.0.0.exe",
+                                 "sizeBytes":  70188287,
+                                 "sha256":  "204afda81028472c949fe346704988e2a486771fde02812b4d389583aadd48ed",
+                                 "notes":  "Voice-first Windows co-pilot with Parakeet 0.6B ASR, Transparency Mode, Voice Calibration, and 30s Hey AirDrop wake window."
+                             }
              }
 }
