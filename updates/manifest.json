@@ -1,6 +1,6 @@
 ﻿{
     "schemaVersion":  1,
-    "generatedAt":  "2026-12-26T12:32:42.3458909Z",
+    "generatedAt":  "2026-12-26T12:37:34.3864628Z",
     "releaseBase":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download",
     "apps":  {
                  "dex-bridge":  {
@@ -125,9 +125,9 @@
                                  "version":  "1.0.0",
                                  "file":  "AirDive-Setup-1.0.0.exe",
                                  "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/AirDive-Setup-1.0.0.exe",
-                                 "sizeBytes":  70194733,
-                                 "sha256":  "0d997afbdddf191e0382dcab8d78eabcda952fb3b788381291492af5da8a6b98",
-                                 "notes":  "Fixed stuck Gemini shimmer, removed blue click flash, removed secondary ghost cursor/keyboard (now uses your real mouse \u0026 keyboard directly), and fixed 30s hover-to-listen with barge-in."
+                                 "sizeBytes":  70185431,
+                                 "sha256":  "232401a6af5ec245aee366b22230c8cf4a1eab74f347c951ce1365b948a8498b",
+                                 "notes":  "Fixed mid-sentence listening cutoffs (1.65s silence window + removed partial hijack) and removed live text echo of spoken words."
                              }
              }
 }
