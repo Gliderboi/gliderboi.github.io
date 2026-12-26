@@ -1,6 +1,6 @@
 ﻿{
     "schemaVersion":  1,
-    "generatedAt":  "2026-12-26T12:12:10.3574565Z",
+    "generatedAt":  "2026-12-26T12:13:36.8384983Z",
     "releaseBase":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download",
     "apps":  {
                  "dex-bridge":  {
@@ -125,8 +125,8 @@
                                  "version":  "1.0.0",
                                  "file":  "AirDive-Setup-1.0.0.exe",
                                  "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/AirDive-Setup-1.0.0.exe",
-                                 "sizeBytes":  70188144,
-                                 "sha256":  "d204b6175af8254c63be8ef9fe10489656c6053a509ee4c1138f91770748921c",
+                                 "sizeBytes":  70187585,
+                                 "sha256":  "91526eace0b44f5ee6dd48c832f1b2a719c2a34d0acb05fcb701d8b6039dbe66",
                                  "notes":  "Added AirDive tray icon, minimalist 1.3px Gemini hairline shimmer, Parakeet 0.6B ASR, Transparency Mode, Voice Calibration, and 30s Hey AirDrop wake window."
                              }
              }
