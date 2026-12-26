@@ -1,6 +1,6 @@
 ﻿{
     "schemaVersion":  1,
-    "generatedAt":  "2026-12-26T13:22:00.9076204Z",
+    "generatedAt":  "2026-12-26T16:22:34.4473841Z",
     "releaseBase":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download",
     "apps":  {
                  "dex-bridge":  {
@@ -125,9 +125,9 @@
                                  "version":  "1.0.0",
                                  "file":  "AirDive-Setup-1.0.0.exe",
                                  "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/AirDive-Setup-1.0.0.exe",
-                                 "sizeBytes":  70205621,
-                                 "sha256":  "2e6a46bd64d2e2d74b3a9b819e9fefe89ee904caf4d047f3e08481bac30f6768",
-                                 "notes":  "Dynamically selects the latest GPT Sol model from the signed-in account catalog at Instant (low) reasoning effort."
+                                 "sizeBytes":  70401870,
+                                 "sha256":  "9bff42ed59c042e8c9d3193115ea06b13d1a0e43c8a06d2dcefa52857fdc4e38",
+                                 "notes":  "Merged \u0026 audited AirDive Tasks, Live Screen memory-only observer, and parallel window controls; restored latest GPT Sol Instant (low) effort, removed API-key Realtime button, fixed ScrollAsync \u0026 ChangeTab guards."
                              }
              }
 }
