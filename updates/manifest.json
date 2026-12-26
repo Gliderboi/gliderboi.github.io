@@ -1,6 +1,6 @@
 ﻿{
     "schemaVersion":  1,
-    "generatedAt":  "2026-12-26T12:22:19.5758602Z",
+    "generatedAt":  "2026-12-26T12:32:42.3458909Z",
     "releaseBase":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download",
     "apps":  {
                  "dex-bridge":  {
@@ -116,18 +116,18 @@
                                     "version":  "1.0.0",
                                     "file":  "PillIsland-Setup-1.0.0.exe",
                                     "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/PillIsland-Setup-1.0.0.exe",
-                                    "sizeBytes":  338486362,
-                                    "sha256":  "d96f2be1991ccadebfc4a7c94969df870551fad02b79b831caa4837e5c1d9cb1",
-                                    "notes":  "Bound Gemini hairline shimmer live to PillRoot ActualWidth/ActualHeight so it never floats inside expanded player."
+                                    "sizeBytes":  330269555,
+                                    "sha256":  "743e507f6424737fce3c3b449926ec802b9fd6026230a0ae87c960faa77c5916",
+                                    "notes":  "Hardened Gemini hairline glow fade cleanup with generation guard and removed button focus visuals."
                                 },
                  "airdive":  {
                                  "name":  "AirDive",
                                  "version":  "1.0.0",
                                  "file":  "AirDive-Setup-1.0.0.exe",
                                  "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/AirDive-Setup-1.0.0.exe",
-                                 "sizeBytes":  70186334,
-                                 "sha256":  "0e645d5497740b839769617bf3daca6ede93cfa82f59d28ca266867317109428",
-                                 "notes":  "Enabled all defaults, fixed Circle-to-Ask history bleed (ephemeral visual turn), simplified right-click menu, and guarded hybrid Parakeet 0.6B + live preview startup."
+                                 "sizeBytes":  70194733,
+                                 "sha256":  "0d997afbdddf191e0382dcab8d78eabcda952fb3b788381291492af5da8a6b98",
+                                 "notes":  "Fixed stuck Gemini shimmer, removed blue click flash, removed secondary ghost cursor/keyboard (now uses your real mouse \u0026 keyboard directly), and fixed 30s hover-to-listen with barge-in."
                              }
              }
 }
