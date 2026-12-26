@@ -1,6 +1,6 @@
 ﻿{
     "schemaVersion":  1,
-    "generatedAt":  "2026-12-26T10:44:25.4786690Z",
+    "generatedAt":  "2026-12-26T10:53:22.7971541Z",
     "releaseBase":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download",
     "apps":  {
                  "dex-bridge":  {
@@ -116,9 +116,9 @@
                                     "version":  "1.0.0",
                                     "file":  "PillIsland-Setup-1.0.0.exe",
                                     "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/PillIsland-Setup-1.0.0.exe",
-                                    "sizeBytes":  338482266,
-                                    "sha256":  "002b004376cdc364416b8909f5a2ab1bade4307d2283feda1d4ae98a3ce7e508",
-                                    "notes":  "Dynamic frosted glass synced live to Windows Light/Dark theme + Apple glass right-click menu."
+                                    "sizeBytes":  338486362,
+                                    "sha256":  "8488480b90d42745fa91cf102bfd48e152869a797cdaea0f0e089cf33a36c790",
+                                    "notes":  "Borderless frosted glass squircle, smooth cross-fades, Gemini glow on click \u0026 all notifications, universal toast polling."
                                 },
                  "airdive":  {
                                  "name":  "AirDive",
