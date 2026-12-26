@@ -1,6 +1,6 @@
 ﻿{
     "schemaVersion":  1,
-    "generatedAt":  "2026-12-26T12:09:10.5630331Z",
+    "generatedAt":  "2026-12-26T12:12:10.3574565Z",
     "releaseBase":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download",
     "apps":  {
                  "dex-bridge":  {
@@ -117,8 +117,8 @@
                                     "file":  "PillIsland-Setup-1.0.0.exe",
                                     "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/PillIsland-Setup-1.0.0.exe",
                                     "sizeBytes":  338486362,
-                                    "sha256":  "df14de415f74ba334542657c301b6856c1f1d2ef23728359be805c7b89558b15",
-                                    "notes":  "Borderless frosted glass squircle, smooth cross-fades, minimalist 1.35px hairline shimmer on click \u0026 all notifications."
+                                    "sha256":  "d96f2be1991ccadebfc4a7c94969df870551fad02b79b831caa4837e5c1d9cb1",
+                                    "notes":  "Bound Gemini hairline shimmer live to PillRoot ActualWidth/ActualHeight so it never floats inside expanded player."
                                 },
                  "airdive":  {
                                  "name":  "AirDive",
