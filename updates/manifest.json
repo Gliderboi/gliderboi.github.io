@@ -1,6 +1,6 @@
 ﻿{
     "schemaVersion":  1,
-    "generatedAt":  "2026-12-27T04:18:46.2251862Z",
+    "generatedAt":  "2026-12-27T04:57:04.9199209Z",
     "releaseBase":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download",
     "apps":  {
                  "dex-bridge":  {
@@ -117,17 +117,17 @@
                                     "file":  "PillIsland-Setup-1.0.0.exe",
                                     "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/PillIsland-Setup-1.0.0.exe",
                                     "sizeBytes":  330269555,
-                                    "sha256":  "e3519cc37689421333e5125fb55479d9cb83b649f38cc1a9d24b8bfb98150928",
-                                    "notes":  "Removed unused static green dot from compact idle pill, hardened Gemini hairline fade cleanup, and removed button focus visuals."
+                                    "sha256":  "40d133f21f55765d15fec566566cc7d697a20c150c017f4229212da35251945a",
+                                    "notes":  "Ignores AirDive synthetic mouse hovers/clicks briefly so AirDive gliding past never expands PillIsland."
                                 },
                  "airdive":  {
                                  "name":  "AirDive",
                                  "version":  "1.0.0",
                                  "file":  "AirDive-Setup-1.0.0.exe",
                                  "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/AirDive-Setup-1.0.0.exe",
-                                 "sizeBytes":  70466575,
-                                 "sha256":  "b7e1c2d358cdcd1dc66a4d3304e8b6507e150f777fa371cd53db3c213203a082",
-                                 "notes":  "Locked permanently to latest GPT Sol at Instant (low) effort (removed silent auto-escalation migration)."
+                                 "sizeBytes":  70467054,
+                                 "sha256":  "fdab74130fdfb6a2fb208863e45885b9c17cf28065d7fef96c3b0f8f4f202818",
+                                 "notes":  "Added PillIsland \u0026 self-island click guard plus shared mouse-injection timestamp so AirDive never accidentally expands PillIsland."
                              }
              }
 }
