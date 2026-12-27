@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T05:40:35.651918Z",
+  "generatedAt": "2026-12-27T05:57:32.874600Z",
   "releaseBase": "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download",
   "apps": {
     "dex-bridge": {
@@ -125,9 +125,9 @@
       "version": "1.0.0",
       "file": "AirDive-Setup-1.0.0.exe",
       "url": "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/AirDive-Setup-1.0.0.exe",
-      "sizeBytes": 70527894,
-      "sha256": "592969d9ed5587abcebbead5447320bc12e2c43fdb29c045dfcd83aa0289fbab",
-      "notes": "Switched to Local AI (Ollama Qwen3.5 4B / airdive-local) with zero usage limits, live Bing RSS web search & webpage reader, full PC control, vision, and single-choice Local AI / ChatGPT Plan switcher in Setup and Settings."
+      "sizeBytes": 70527758,
+      "sha256": "78bee8ea0e5a5e3aa2820c30dd5455da8ed39ee14d9cfb060d325cecc95dbe45",
+      "notes": "Local AI (Ollama Qwen3.5 4B / airdive-local) with 16K context window, instant chat replies (skips tool schemas on greetings), smart compact tool scoping, live Bing RSS web search, and single-choice Local AI / ChatGPT Plan switcher."
     }
   }
 }
