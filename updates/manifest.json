@@ -1,6 +1,6 @@
 ﻿{
     "schemaVersion":  1,
-    "generatedAt":  "2026-12-27T04:57:04.9199209Z",
+    "generatedAt":  "2026-12-27T05:01:49.3883398Z",
     "releaseBase":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download",
     "apps":  {
                  "dex-bridge":  {
@@ -125,9 +125,9 @@
                                  "version":  "1.0.0",
                                  "file":  "AirDive-Setup-1.0.0.exe",
                                  "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/AirDive-Setup-1.0.0.exe",
-                                 "sizeBytes":  70467054,
-                                 "sha256":  "fdab74130fdfb6a2fb208863e45885b9c17cf28065d7fef96c3b0f8f4f202818",
-                                 "notes":  "Added PillIsland \u0026 self-island click guard plus shared mouse-injection timestamp so AirDive never accidentally expands PillIsland."
+                                 "sizeBytes":  70488771,
+                                 "sha256":  "83d8f35b8b7bcfd9398a0916e1dd2d55493b32f3c4f0003f03225f0ccce9da28",
+                                 "notes":  "Speed-optimized for gpt-6.2-sol Instant: 70% smaller prompt, 832px vision frames, 0ms Windows Settings URI shortcuts, 2x faster mouse glide, and tighter batch/history loops."
                              }
              }
 }
