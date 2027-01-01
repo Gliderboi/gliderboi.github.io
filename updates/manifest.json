@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T16:29:41.102020Z",
+  "generatedAt": "2027-01-01T16:35:18.635641Z",
   "releaseBase": "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download",
   "apps": {
     "dex-bridge": {
@@ -125,9 +125,9 @@
       "version": "1.0.0",
       "file": "AirDive-Setup-1.0.0.exe",
       "url": "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/AirDive-Setup-1.0.0.exe",
-      "sizeBytes": 70600740,
-      "sha256": "921b7d757e4edf52c903a69e5529bb8d0f8a3034ba1a40bc0d35b5a9dcd03a49",
-      "notes": "Full Apple Intelligence / Siri overhaul: screen-edge glowing border, liquid aurora thinking fill, 5-bar Siri waveform, 3D layered Siri Orb, and midnight-glass Siri theme across every window."
+      "sizeBytes": 70602338,
+      "sha256": "0a5ce68a2a8dc68bf50c97db495aa2943354c0c7930d29f9c369022600797073",
+      "notes": "Full Apple Intelligence / Siri UI with always-on mini Siri Orb, rotating iridescent border halo, liquid aurora glass fill, vivid 5-bar Siri wave, inset full-screen glowing edge border, and midnight-glass Siri theme across all windows."
     }
   }
 }
