@@ -1,6 +1,6 @@
 {
     "schemaVersion":  1,
-    "generatedAt":  "2027-01-01T16:57:43.248373Z",
+    "generatedAt":  "2027-01-02T02:49:54.056936Z",
     "releaseBase":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download",
     "apps":  {
                  "dex-bridge":  {
@@ -125,9 +125,9 @@
                                  "version":  "1.0.0",
                                  "file":  "AirDive-Setup-1.0.0.exe",
                                  "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/AirDive-Setup-1.0.0.exe",
-                                 "sizeBytes":  70589553,
-                                 "sha256":  "de22e96e34d97d5ea484f1b8fddce477543cab72eeed386bd67c665df92f1ba3",
-                                 "notes":  "Switched local AI from Gemma 4 E4B (6.6 GB) to lighter, faster Gemma 4 E2B (4.6 GB) with native vision, tools, audio, and iOS 27 Siri dark UI."
+                                 "sizeBytes":  70643627,
+                                 "sha256":  "a33946485c48ef5f39f6cfc0e1a718db336b54a1bbd9a4fbbecc3c2dd9a0d842",
+                                 "notes":  "Real Apple Liquid Glass optics + spring-mass morph physics, liquid obsidian-silver Siri sphere + separate glossy spinning Thinking ring, pure Ask AirDive capsule, Weather card, speak-only-when-spoken-to, SkyDive right-click menu (Speed Mode, Guide Me, Pause/Resume/Stop, Replay, Log), and max CPU/RAM speed tuning."
                              }
              }
 }
