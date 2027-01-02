@@ -125,9 +125,9 @@
                                  "version":  "1.0.0",
                                  "file":  "AirDive-Setup-1.0.0.exe",
                                  "url":  "https://github.com/Gliderboi/gliderboi.github.io/releases/latest/download/AirDive-Setup-1.0.0.exe",
-                                 "sizeBytes":  70643627,
-                                 "sha256":  "a33946485c48ef5f39f6cfc0e1a718db336b54a1bbd9a4fbbecc3c2dd9a0d842",
-                                 "notes":  "Real Apple Liquid Glass optics + spring-mass morph physics, liquid obsidian-silver Siri sphere + separate glossy spinning Thinking ring, pure Ask AirDive capsule, Weather card, speak-only-when-spoken-to, SkyDive right-click menu (Speed Mode, Guide Me, Pause/Resume/Stop, Replay, Log), and max CPU/RAM speed tuning."
+                                 "sizeBytes":  72609501,
+                                 "sha256":  "c1a2d8dd27ced8eca9709b7c518c3ddbde80f348a5830d84f9b145ffbac1c5fe",
+                                 "notes":  "100% Groq Cloud (openai/gpt-oss-20b + qwen/qwen3.8-27b vision with full PC tool calling), File Explorer search & file tools (search_files, reveal_file, list_recent_files, create_folder, rename_file, move_file), fixed scroll & move_mouse, window_action/media_control/get_system_status, Mouse Speed menu, 3-stage Quick Sessions expansion, and crisp 1:1 Apple Liquid Glass."
                              }
              }
 }
